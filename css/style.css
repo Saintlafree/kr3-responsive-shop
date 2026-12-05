@@ -58,7 +58,7 @@ img { max-width: 100%; height: auto; }
 .site-nav__link:hover, .site-nav__link--active { color: var(--color-white); background-color: var(--color-primary); text-decoration: none; }
 
 /* ===== Кнопки ===== */
-.button { display: inline-block; padding: var(--space-sm) var(--space-md); font-size: 16px; font-family: inherit; font-weight: 600; color: var(--color-white); background-color: var(--color-primary); border: none; border-radius: var(--radius-sm); cursor: pointer; text-decoration: none; text-align: center; transition: background-color 0.2s; }
+.button { position: relative; overflow: hidden; display: inline-block; padding: var(--space-sm) var(--space-md); font-size: 16px; font-family: inherit; font-weight: 600; color: var(--color-white); background-color: var(--color-primary); border: none; border-radius: var(--radius-sm); cursor: pointer; text-decoration: none; text-align: center; transition: background-color 0.2s; }
 .button:hover { background-color: var(--color-primary-dark); color: var(--color-white); text-decoration: none; }
 .button--secondary { background-color: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
 .button--secondary:hover { background-color: var(--color-primary); color: var(--color-white); }
@@ -156,8 +156,8 @@ body.dark-theme .hero { background: linear-gradient(135deg, #1e1e1e 0%, #121212 
 .form__group { display: flex; flex-direction: column; gap: var(--space-xs); }
 .form__label { font-weight: 600; font-size: 14px; color: var(--color-text); }
 .form__required { color: var(--color-error); }
-.form__input { width: 100%; padding: var(--space-sm) var(--space-md); font-family: inherit; font-size: 16px; color: var(--color-text); background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); transition: border-color 0.2s; }
-.form__input:focus { outline: none; border-color: var(--color-primary); }
+.form__input { width: 100%; padding: var(--space-sm) var(--space-md); font-family: inherit; font-size: 16px; color: var(--color-text); background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); transition: border-color 0.2s, box-shadow 0.2s; }
+.form__input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); }
 .form__input.input--error { border-color: var(--color-error); }
 .form__textarea { resize: vertical; min-height: 80px; }
 .form-error { min-height: 18px; font-size: 13px; color: var(--color-error); }
@@ -183,10 +183,17 @@ body.dark-theme .hero { background: linear-gradient(135deg, #1e1e1e 0%, #121212 
 .back-to-top--visible { display: flex; }
 
 /* ============================================================
-   ФИШКА 2: Анимация появления (Scroll Reveal)
+   ФИШКА 2: Анимация появления при скролле (Scroll Reveal)
    ============================================================ */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
 .reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ФИШКА 5: Каскадное появление (Staggered Reveal) */
+.products-grid .reveal.active:nth-child(2) { transition-delay: 0.15s; }
+.products-grid .reveal.active:nth-child(3) { transition-delay: 0.3s; }
+.products-grid .reveal.active:nth-child(4) { transition-delay: 0.45s; }
+.products-grid .reveal.active:nth-child(5) { transition-delay: 0.6s; }
+.products-grid .reveal.active:nth-child(6) { transition-delay: 0.75s; }
 
 /* ============================================================
    ФИШКА 3: Всплывающие уведомления (Toast)
@@ -205,3 +212,33 @@ body.dark-theme .hero__bg-circle { background: rgba(52, 152, 219, 0.1); }
 .hero__bg-circle--2 { width: 200px; height: 200px; bottom: -50px; right: 30%; animation-delay: 2s; }
 .hero__bg-circle--3 { width: 150px; height: 150px; top: 50px; left: 20%; animation-delay: 4s; }
 @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+/* ============================================================
+   ФИШКА 6: Световой блик на кнопках (Button Shine)
+   ============================================================ */
+.button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s ease-in-out;
+}
+.button:hover::after {
+  left: 100%;
+}
+
+/* ============================================================
+   ФИШКА 7: Плавный подъем и зум карточек (Hover Lift)
+   ============================================================ */
+.product-card { transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease; }
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+.product-card__image { transition: transform 0.4s ease; }
+.product-card:hover .product-card__image {
+  transform: scale(1.05);
+}

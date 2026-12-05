@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заявки — Спасательное снаряжение</title>
+  <meta name="description" content="Форма оформления заявки на спасательное снаряжение.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__brand">
+        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+          <li><a href="product.html" class="site-nav__link">Товар</a></li>
+          <li><a href="order.html" class="site-nav__link site-nav__link--active" aria-current="page">Заказ</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol class="breadcrumbs__list">
+        <li><a href="index.html">Главная</a></li>
+        <li aria-current="page">Оформление заявки</li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">Оформление заявки</h1>
+
+    <div class="order-layout">
+      <section class="order-form-wrapper">
+        <form class="form order-form" id="order-page-form" novalidate>
+          <div class="form__row">
+            <div class="form__group">
+              <label class="form__label" for="op-name">Имя <span class="form__required">*</span></label>
+              <input class="form__input" id="op-name" name="name" type="text" required placeholder="Иван Иванов">
+              <span class="form-error"></span>
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="op-phone">Телефон <span class="form__required">*</span></label>
+              <input class="form__input" id="op-phone" name="phone" type="tel" required placeholder="+7 (999) 123-45-67">
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="op-email">Email <span class="form__required">*</span></label>
+            <input class="form__input" id="op-email" name="email" type="email" required placeholder="you@example.com">
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label class="form__label" for="op-product">Товар <span class="form__required">*</span></label>
+              <select class="form__input" id="op-product" name="product" required>
+                <option value="">— Выберите товар —</option>
+                <option value="vest">Спасательный жилет — 2 500 ₽</option>
+                <option value="circle">Спасательный круг — 1 800 ₽</option>
+                <option value="rope">Конец Александрова — 1 200 ₽</option>
+                <option value="medkit">Аптечка первой помощи — 3 500 ₽</option>
+                <option value="flashlight">Сигнальный фонарь — 900 ₽</option>
+                <option value="flare">Ракетница сигнальная — 4 500 ₽</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="op-qty">Количество <span class="form__required">*</span></label>
+              <input class="form__input" id="op-qty" name="quantity" type="number" min="1" value="1" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Способ получения</legend>
+            <label class="filters-form__label"><input type="radio" name="delivery" value="pickup" checked> Самовывоз</label>
+            <label class="filters-form__label"><input type="radio" name="delivery" value="courier"> Курьером по Москве</label>
+            <label class="filters-form__label"><input type="radio" name="delivery" value="post"> Почтой России</label>
+          </fieldset>
+
+          <div class="form__group">
+            <label class="form__label" for="op-comment">Комментарий</label>
+            <textarea class="form__input form__textarea" id="op-comment" name="comment" rows="4" placeholder="Дополнительные пожелания к заказу"></textarea>
+          </div>
+
+          <div class="form__group">
+            <label class="form__checkbox">
+              <input type="checkbox" id="op-consent" name="consent" required>
+              <span>Согласен с обработкой персональных данных <span class="form__required">*</span></span>
+            </label>
+            <span class="form-error"></span>
+          </div>
+
+          <button class="button" type="submit">Отправить заявку</button>
+        </form>
+      </section>
+
+      <aside class="order-summary">
+        <h2 class="order-summary__title">Ваша заявка</h2>
+        <ul class="order-summary__list">
+          <li class="order-summary__item">Товар: <strong id="summary-product">не выбран</strong></li>
+          <li class="order-summary__item">Количество: <strong id="summary-qty">1</strong></li>
+          <li class="order-summary__item">Способ: <strong id="summary-delivery">самовывоз</strong></li>
+        </ul>
+        <p class="order-summary__total">Менеджер свяжется с вами для уточнения стоимости доставки.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Спасательное снаряжение. Учебный проект.</p>
+      <p><a href="contacts.html">Контакты</a></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

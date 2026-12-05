@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Спасательное снаряжение — главная</title>
+  <meta name="description" content="Интернет-магазин спасательного снаряжения: жилеты, круги, концы Александрова, аптечки, сигнальные средства.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__brand">
+        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link site-nav__link--active" aria-current="page">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+          <li><a href="product.html" class="site-nav__link">Товар</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title">Надёжное спасательное снаряжение</h1>
+        <p class="hero__text">Жилеты, круги, канаты, аптечки и сигнальные средства для безопасности на воде и в экстренных ситуациях.</p>
+        <a class="button" href="catalog.html">Перейти в каталог</a>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="advantages">
+      <div class="container">
+        <h2 class="section__title">Почему выбирают нас</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3 class="feature-card__title">Сертифицированные товары</h3>
+            <p class="feature-card__text">Всё снаряжение соответствует требованиям безопасности.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-card__title">Быстрая доставка</h3>
+            <p class="feature-card__text">Отправляем заказы по всей России в течение 1–2 дней.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-card__title">Помощь в подборе</h3>
+            <p class="feature-card__text">Подскажем, что подойдёт для ваших условий.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="popular">
+      <div class="container">
+        <h2 class="section__title">Популярные товары</h2>
+        <div class="products-grid">
+          <article class="product-card product-card--hit">
+            <span class="product-card__badge product-card__badge--hit">Хит</span>
+            <img class="product-card__image" src="images/vest.png" alt="Оранжевый спасательный жилет с черными ремнями" width="400" height="180">
+            <h3 class="product-card__title">Спасательный жилет</h3>
+            <p class="product-card__text">Универсальный жилет с регулируемыми ремнями и свистком.</p>
+            <p class="product-card__price">2 500 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--new">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <img class="product-card__image" src="images/circle.png" alt="Оранжево-белый спасательный круг" width="400" height="180">
+            <h3 class="product-card__title">Спасательный круг</h3>
+            <p class="product-card__text">Круг с леером и светоотражающими элементами.</p>
+            <p class="product-card__price">1 800 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--sale">
+            <span class="product-card__badge product-card__badge--sale">Скидка</span>
+            <img class="product-card__image" src="images/rope.png" alt="Спасательный канат с поплавком" width="400" height="180">
+            <h3 class="product-card__title">Конец Александрова</h3>
+            <p class="product-card__text">Спасательный канат с поплавком для подачи утопающему.</p>
+            <p class="product-card__price">1 200 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="contacts">
+      <div class="container cta">
+        <h2 class="cta__title">Нужна помощь в выборе?</h2>
+        <p class="cta__text">Оставьте заявку — мы свяжемся с вами и поможем подобрать снаряжение.</p>
+        <a class="button" href="order.html">Оставить заявку</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Спасательное снаряжение. Учебный проект.</p>
+      <p><a href="contacts.html">Контакты</a></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

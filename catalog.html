@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Спасательное снаряжение</title>
+  <meta name="description" content="Каталог спасательного снаряжения с фильтрами по категориям и цене.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__brand">
+        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link site-nav__link--active" aria-current="page">Каталог</a></li>
+          <li><a href="product.html" class="site-nav__link">Товар</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol class="breadcrumbs__list">
+        <li><a href="index.html">Главная</a></li>
+        <li aria-current="page">Каталог</li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">Каталог товаров</h1>
+
+    <section class="catalog-layout">
+      <aside class="catalog-filters">
+        <h2 class="catalog-filters__title">Фильтры</h2>
+        <form class="filters-form" action="#" method="get">
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Категория</legend>
+            <label class="filters-form__label"><input type="checkbox" name="category" value="all" checked> Все товары</label>
+            <label class="filters-form__label"><input type="checkbox" name="category" value="vests"> Спасательные жилеты</label>
+            <label class="filters-form__label"><input type="checkbox" name="category" value="circles"> Спасательные круги</label>
+            <label class="filters-form__label"><input type="checkbox" name="category" value="ropes"> Канаты</label>
+            <label class="filters-form__label"><input type="checkbox" name="category" value="medkits"> Аптечки</label>
+            <label class="filters-form__label"><input type="checkbox" name="category" value="lights"> Сигнальные</label>
+          </fieldset>
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Цена, руб.</legend>
+            <div class="filters-form__price">
+              <label class="filters-form__label" for="price-from">От</label>
+              <input class="form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
+            </div>
+            <div class="filters-form__price">
+              <label class="filters-form__label" for="price-to">До</label>
+              <input class="form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+            </div>
+          </fieldset>
+          <button class="button" type="submit">Применить</button>
+        </form>
+      </aside>
+
+      <section class="catalog-products">
+        <h2 class="catalog-products__title">Список товаров</h2>
+        <div class="products-grid">
+          <article class="product-card product-card--hit">
+            <span class="product-card__badge product-card__badge--hit">Хит</span>
+            <img class="product-card__image" src="images/vest.png" alt="Оранжевый спасательный жилет с черными ремнями" width="400" height="180">
+            <h3 class="product-card__title">Спасательный жилет</h3>
+            <p class="product-card__text">Универсальный жилет с регулируемыми ремнями и свистком.</p>
+            <p class="product-card__price">2 500 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--new">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <img class="product-card__image" src="images/circle.png" alt="Оранжево-белый спасательный круг" width="400" height="180">
+            <h3 class="product-card__title">Спасательный круг</h3>
+            <p class="product-card__text">Круг с леером и светоотражающими элементами.</p>
+            <p class="product-card__price">1 800 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--sale">
+            <span class="product-card__badge product-card__badge--sale">Скидка</span>
+            <img class="product-card__image" src="images/rope.png" alt="Спасательный канат с поплавком" width="400" height="180">
+            <h3 class="product-card__title">Конец Александрова</h3>
+            <p class="product-card__text">Спасательный канат с поплавком.</p>
+            <p class="product-card__price">1 200 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--hit">
+            <span class="product-card__badge product-card__badge--hit">Хит</span>
+            <img class="product-card__image" src="images/medkit.png" alt="Аптечка первой помощи" width="400" height="180">
+            <h3 class="product-card__title">Аптечка первой помощи</h3>
+            <p class="product-card__text">Комплект для оказания первой помощи в экстренных ситуациях.</p>
+            <p class="product-card__price">3 500 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--new">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <img class="product-card__image" src="images/flashlight.png" alt="Водонепроницаемый сигнальный фонарь" width="400" height="180">
+            <h3 class="product-card__title">Сигнальный фонарь</h3>
+            <p class="product-card__text">Водонепроницаемый фонарь с режимом SOS.</p>
+            <p class="product-card__price">900 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--sale">
+            <span class="product-card__badge product-card__badge--sale">Скидка</span>
+            <img class="product-card__image" src="images/flare.png" alt="Сигнальная ракетница" width="400" height="180">
+            <h3 class="product-card__title">Ракетница сигнальная</h3>
+            <p class="product-card__text">Компактная ракетница для подачи сигналов бедствия.</p>
+            <p class="product-card__price">4 500 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Спасательное снаряжение. Учебный проект.</p>
+      <p><a href="contacts.html">Контакты</a></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

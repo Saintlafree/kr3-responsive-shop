@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Спасательное снаряжение</title>
+  <meta name="description" content="Контактная информация и форма обратной связи интернет-магазина спасательного снаряжения.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__brand">
+        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+          <li><a href="product.html" class="site-nav__link">Товар</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
+          <li><a href="contacts.html" class="site-nav__link site-nav__link--active" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol class="breadcrumbs__list">
+        <li><a href="index.html">Главная</a></li>
+        <li aria-current="page">Контакты</li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">Контакты</h1>
+
+    <div class="contacts-layout">
+      <section class="contacts-info">
+        <h2 class="contacts-info__title">Как с нами связаться</h2>
+        <ul class="contacts-list">
+          <li class="contacts-list__item">
+            <span class="contacts-list__label">Адрес:</span>
+            <span>г. Москва, ул. Спасателей, д. 10</span>
+          </li>
+          <li class="contacts-list__item">
+            <span class="contacts-list__label">Телефон:</span>
+            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          </li>
+          <li class="contacts-list__item">
+            <span class="contacts-list__label">Email:</span>
+            <a href="mailto:info@rescue-gear.ru">info@rescue-gear.ru</a>
+          </li>
+          <li class="contacts-list__item">
+            <span class="contacts-list__label">Режим работы:</span>
+            <span>Пн–Пт: 9:00–18:00, Сб: 10:00–16:00</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contacts-form">
+        <h2 class="contacts-form__title">Напишите нам</h2>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__group">
+            <label class="form__label" for="contact-name">Имя <span class="form__required">*</span></label>
+            <input class="form__input" id="contact-name" name="name" type="text" required placeholder="Ваше имя">
+            <span class="form-error"></span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="contact-email">Email <span class="form__required">*</span></label>
+            <input class="form__input" id="contact-email" name="email" type="email" required placeholder="you@example.com">
+            <span class="form-error"></span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="contact-message">Сообщение <span class="form__required">*</span></label>
+            <textarea class="form__input form__textarea" id="contact-message" name="message" rows="4" required placeholder="Ваш вопрос или пожелание"></textarea>
+            <span class="form-error"></span>
+          </div>
+          <button class="button" type="submit">Отправить сообщение</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Спасательное снаряжение. Учебный проект.</p>
+      <p><a href="contacts.html">Контакты</a></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

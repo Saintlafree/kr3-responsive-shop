@@ -164,11 +164,18 @@ body.dark-theme .hero { background: linear-gradient(135deg, #1e1e1e 0%, #121212 
 .form__checkbox { display: flex; gap: var(--space-sm); align-items: flex-start; font-size: 14px; line-height: 1.4; cursor: pointer; }
 .form__checkbox input { margin-top: 4px; }
 
-/* ===== Подвал ===== */
-.site-footer { padding: var(--space-lg) 0; background-color: var(--color-primary-dark); color: var(--color-white); }
-.site-footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
-.site-footer p { margin: 0; }
-.site-footer a { color: var(--color-white); text-decoration: underline; }
+/* ===== ПОДВАЛ САЙТА (Полноценный футер) ===== */
+.site-footer { padding: var(--space-xl) 0 var(--space-lg); background-color: var(--color-primary-dark); color: var(--color-white); margin-top: auto; }
+.site-footer__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
+.site-footer__logo { display: inline-block; font-size: 20px; font-weight: 700; color: var(--color-white); text-decoration: none; margin-bottom: var(--space-sm); }
+.site-footer__logo:hover { text-decoration: none; opacity: 0.8; }
+.site-footer__copy { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.7); line-height: 1.6; }
+.site-footer__title { margin: 0 0 var(--space-md); font-size: 18px; color: var(--color-white); font-weight: 600; }
+.site-footer__list { padding: 0; margin: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); font-size: 14px; }
+.site-footer__list a { color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.2s; }
+.site-footer__list a:hover { color: var(--color-white); text-decoration: underline; }
+.site-footer__list--contacts li { color: rgba(255, 255, 255, 0.8); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+@media (min-width: 768px) { .site-footer__grid { grid-template-columns: 2fr 1fr 1.5fr; } }
 
 /* ===== Кнопка «Наверх» ===== */
 .back-to-top { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: 500; width: 48px; height: 48px; display: none; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--color-white); background-color: var(--color-primary); border: none; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-md); transition: background-color 0.2s, transform 0.2s; }

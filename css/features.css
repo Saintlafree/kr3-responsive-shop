@@ -1,0 +1,401 @@
+/* ==============================
+   ФИШКИ: КУПОНЫ, АКЦИИ, СКИДКИ, БОТ
+   ============================== */
+
+/* ============ КУПОНЫ ============ */
+.coupon-box {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+.coupon-box input {
+  flex: 1 1 200px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition);
+}
+.coupon-box input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-alpha);
+}
+.coupon-box button {
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.coupon-box button:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+.coupon-message {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+.coupon-message--ok { color: var(--color-success); }
+.coupon-message--err { color: var(--color-danger); }
+
+.coupon-discount {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+/* ============ АКЦИИ ============ */
+.promotions-section {
+  padding-block: var(--space-xl);
+}
+.promotions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+@media (min-width: 768px) {
+  .promotions { grid-template-columns: repeat(3, 1fr); }
+}
+.promo-card {
+  position: relative;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeUp 0.6s ease both;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.promo-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+.promo-card--orange { background: linear-gradient(135deg, #e8620f, #c94f00); }
+.promo-card--blue { background: linear-gradient(135deg, #0b3d91, #082a66); }
+.promo-card--green { background: linear-gradient(135deg, #168a2f, #0e6b23); }
+.promo-card--purple { background: linear-gradient(135deg, #6a1b9a, #4a148c); }
+
+.promo-card__badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-md);
+  backdrop-filter: blur(4px);
+}
+.promo-card__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 var(--space-xs);
+  color: #fff;
+}
+.promo-card__subtitle {
+  font-size: 0.9375rem;
+  margin: 0;
+  opacity: 0.9;
+  color: #fff;
+}
+.promo-card__icon {
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  font-size: 6rem;
+  line-height: 1;
+  opacity: 0.15;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+.promo-card:hover .promo-card__icon {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+/* ============ СКИДКИ ============ */
+.discount-badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 3;
+  padding: 6px 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #b00020, #d32f2f);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(176, 0, 32, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+.product-card__price-old {
+  text-decoration: line-through;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* ============ ЧАТ-БОТ ============ */
+.chat-bot {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  z-index: 100;
+  font-family: inherit;
+}
+
+.chat-bot__toggle {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8620f 0%, #0b3d91 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(232, 98, 15, 0.5);
+  font-size: 1.75rem;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.chat-bot__toggle:hover {
+  transform: scale(1.1) rotate(-5deg);
+  box-shadow: 0 12px 32px rgba(232, 98, 15, 0.7);
+}
+.chat-bot__toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background: #4caf50;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.chat-bot__window {
+  position: absolute;
+  right: 0;
+  bottom: 84px;
+  width: 360px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 180px);
+  background: var(--color-bg);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+.chat-bot__window.is-open {
+  display: flex;
+  animation: chatIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes chatIn {
+  from { opacity: 0; transform: scale(0.7) translateY(30px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.chat-bot__header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #e8620f, #0b3d91);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.chat-bot__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.chat-bot__status {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chat-bot__status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #4caf50;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+.chat-bot__close {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 1.25rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.chat-bot__close:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(90deg);
+}
+
+.chat-bot__messages {
+  flex: 1;
+  min-height: 240px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--color-surface);
+  scroll-behavior: smooth;
+}
+.chat-bot__messages::-webkit-scrollbar { width: 6px; }
+.chat-bot__messages::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.chat-message {
+  padding: 10px 14px;
+  border-radius: 14px;
+  max-width: 85%;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  animation: msgIn 0.3s ease;
+  word-wrap: break-word;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chat-message--bot {
+  background: var(--color-bg);
+  color: var(--color-text);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.chat-message--user {
+  background: linear-gradient(135deg, #e8620f, #c94f00);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.chat-message--typing {
+  color: var(--color-muted);
+  font-style: italic;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.chat-message--typing::after {
+  content: "● ● ●";
+  letter-spacing: 2px;
+  animation: pulse 1.2s infinite;
+}
+
+.chat-bot__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px var(--space-md) 12px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+.chat-bot__quick button {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chat-bot__quick button:hover {
+  background: var(--color-primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.chat-bot__form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+.chat-bot__input {
+  flex: 1;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  transition: all var(--transition);
+}
+.chat-bot__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-alpha);
+}
+.chat-bot__send {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8620f, #c94f00);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.125rem;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s;
+}
+.chat-bot__send:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 4px 16px rgba(232, 98, 15, 0.5);
+}
+
+@media (max-width: 480px) {
+  .chat-bot { right: 12px; bottom: 80px; }
+  .chat-bot__toggle { width: 56px; height: 56px; font-size: 1.5rem; }
+  .chat-bot__window {
+    right: -8px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 160px);
+  }
+  .chat-bot__messages { max-height: 300px; }
+}

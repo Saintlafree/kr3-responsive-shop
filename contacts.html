@@ -1,122 +1,70 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Контакты — Спасательное снаряжение</title>
-  <meta name="description" content="Контактная информация и форма обратной связи интернет-магазина спасательного снаряжения.">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Контакты магазина ЭФБОСПАС.">
+  <title>Контакты — ЭФБОСПАС</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var initial = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      var fs = localStorage.getItem('font-size');
+      if (fs) { var sizes = { small: 0.875, normal: 1, large: 1.15 }; document.documentElement.style.setProperty('--font-scale', sizes[fs] || 1); }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
-  <div class="progress-bar" id="progress-bar"></div>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+  <div class="mchs-banner"><p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p></div>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <div class="site-header__brand">
-        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+  <header class="site-header"><div class="site-header__inner container">
+    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
+    <nav class="site-nav"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-nav__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page" data-i18n="nav.contacts">Контакты</a></li></ul></nav>
+    <div class="site-header__actions">
+      <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
+      <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
+      <a class="header-action" href="cart.html" title="Корзина"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="header-action__label" data-i18n="nav.cart">Корзина</span><span class="header-action__badge" id="cart-count">0</span></a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема"><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    </div>
+  </div></header>
+
+  <nav class="breadcrumbs"><ol><li><a href="index.html" data-i18n="nav.home">Главная</a></li><li aria-current="page" data-i18n="nav.contacts">Контакты</li></ol></nav>
+
+  <main>
+    <div class="page-head container">
+      <h1 class="page-head__title" data-i18n="nav.contacts">Контакты</h1>
+      <p class="page-head__desc">Свяжитесь с нами удобным способом или посетите магазин лично.</p>
+    </div>
+
+    <section class="container">
+      <div class="contacts-grid">
+        <div class="contacts-info">
+          <div class="contact-card"><div class="contact-card__icon">📍</div><div class="contact-card__content"><p class="contact-card__label" data-i18n="footer.address">Адрес</p><p class="contact-card__value">г. Москва, ул. Спасателей, д. 12</p><p class="contact-card__hint">5 минут от метро</p></div></div>
+          <div class="contact-card"><div class="contact-card__icon">📞</div><div class="contact-card__content"><p class="contact-card__label" data-i18n="footer.phone">Телефон</p><p class="contact-card__value"><a href="tel:+74951234567">+7 (495) 123-45-67</a></p><p class="contact-card__hint">Звонки в рабочие часы</p></div></div>
+          <div class="contact-card"><div class="contact-card__icon">🕒</div><div class="contact-card__content"><p class="contact-card__label" data-i18n="footer.hours">Часы работы</p><p class="contact-card__value">Пн–Пт: 9:00–19:00, Сб: 10:00–16:00</p><p class="contact-card__hint">Вс — выходной</p></div></div>
+          <div class="contact-card"><div class="contact-card__icon">✉️</div><div class="contact-card__content"><p class="contact-card__label" data-i18n="footer.email">E-mail</p><p class="contact-card__value"><a href="mailto:info@efbospas.ru">info@efbospas.ru</a></p><p class="contact-card__hint">Отвечаем в течение дня</p></div></div>
+        </div>
+        <div class="map-wrapper">
+          <iframe class="map-container" id="map" src="https://yandex.ru/map-widget/v1/?ll=37.617700%2C55.755800&z=15&pt=37.617700%2C55.755800%2Cpm2rdm" frameborder="0" allowfullscreen="true" title="Карта: г. Москва, ул. Спасателей, д. 12" loading="lazy"></iframe>
+        </div>
       </div>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li><a href="index.html" class="site-nav__link">Главная</a></li>
-          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link">Товар</a></li>
-          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
-          <li><a href="contacts.html" class="site-nav__link site-nav__link--active" aria-current="page">Контакты</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <ol class="breadcrumbs__list">
-        <li><a href="index.html">Главная</a></li>
-        <li aria-current="page">Контакты</li>
-      </ol>
-    </nav>
-
-    <h1 class="page-title">Контакты</h1>
-
-    <div class="contacts-layout">
-      <section class="contacts-info">
-        <h2 class="contacts-info__title">Как с нами связаться</h2>
-        <ul class="contacts-list">
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Адрес:</span>
-            <span>г. Москва, ул. Спасателей, д. 10</span>
-          </li>
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Телефон:</span>
-            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
-          </li>
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Email:</span>
-            <a href="mailto:info@rescue-gear.ru">info@rescue-gear.ru</a>
-          </li>
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Режим работы:</span>
-            <span>Пн–Пт: 9:00–18:00, Сб: 10:00–16:00</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="contacts-form">
-        <h2 class="contacts-form__title">Напишите нам</h2>
-        <form class="form" id="contact-form" novalidate>
-          <div class="form__group">
-            <label class="form__label" for="contact-name">Имя <span class="form__required">*</span></label>
-            <input class="form__input" id="contact-name" name="name" type="text" required placeholder="Ваше имя">
-            <span class="form-error"></span>
-          </div>
-          <div class="form__group">
-            <label class="form__label" for="contact-email">Email <span class="form__required">*</span></label>
-            <input class="form__input" id="contact-email" name="email" type="email" required placeholder="you@example.com">
-            <span class="form-error"></span>
-          </div>
-          <div class="form__group">
-            <label class="form__label" for="contact-message">Сообщение <span class="form__required">*</span></label>
-            <textarea class="form__input form__textarea" id="contact-message" name="message" rows="4" required placeholder="Ваш вопрос или пожелание"></textarea>
-            <span class="form-error"></span>
-          </div>
-          <button class="button" type="submit">Отправить сообщение</button>
-        </form>
-      </section>
-    </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div class="site-footer__col">
-        <a class="site-footer__logo" href="index.html">Спасательное снаряжение</a>
-        <p class="site-footer__copy">© 2026 Спасательное снаряжение.<br>Все права защищены.</p>
-      </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Навигация</h3>
-        <ul class="site-footer__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="product.html">Карточка товара</a></li>
-          <li><a href="order.html">Оформление заявки</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-        </ul>
-      </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Контакты</h3>
-        <ul class="site-footer__list site-footer__list--contacts">
-          <li>📍 г. Москва, ул. Спасателей, д. 10</li>
-          <li>📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
-          <li>✉️ <a href="mailto:info@rescue-gear.ru">info@rescue-gear.ru</a></li>
-          <li>🕒 Пн–Пт: 9:00–18:00, Сб: 10:00–16:00</li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+  <div class="section-divider"></div>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+  <footer class="site-footer"><div class="site-footer__main container">
+    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li></ul></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3><ul class="site-footer__list site-footer__list--contacts"><li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li><li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li><li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00, Сб: 10:00–16:00</li><li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li></ul></div>
+  </div></footer>
 
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <button class="scroll-top" id="scroll-top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 </body>
 </html>

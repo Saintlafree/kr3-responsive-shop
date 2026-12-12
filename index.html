@@ -1,138 +1,311 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Спасательное снаряжение — главная</title>
-  <meta name="description" content="Интернет-магазин спасательного снаряжения: жилеты, круги, концы Александрова, аптечки, сигнальные средства.">
+  <meta name="description" content="ЭФБОСПАС — магазин сертифицированного спасательного оборудования, систем оповещения и проблесковых маячков для авто и спецтехники.">
+  <title>ЭФБОСПАС — спасательное оборудование и спецсигналы</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var initial = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      var fs = localStorage.getItem('font-size');
+      if (fs) {
+        var sizes = { small: 0.875, normal: 1, large: 1.15 };
+        document.documentElement.style.setProperty('--font-scale', sizes[fs] || 1);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
-  <!-- ФИШКА 8: Полоса прогресса прокрутки -->
-  <div class="progress-bar" id="progress-bar"></div>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <div class="mchs-banner">
+    <p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p>
+  </div>
 
   <header class="site-header">
-    <div class="container site-header__inner">
-      <div class="site-header__brand">
-        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+    <div class="site-header__inner container">
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__logo-mark">
+          <img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" loading="eager" data-fallback-formats="png,svg,webp,jpg,jpeg">
+          <span class="site-header__logo-fallback" aria-hidden="true">Э</span>
+        </span>
+        <span class="site-header__logo-text">ЭФБОСПАС</span>
+      </a>
+      <nav class="site-nav"><ul class="site-nav__list">
+        <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page" data-i18n="nav.home">Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li>
+        <li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li>
+        <li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li>
+      </ul></nav>
+      <div class="site-header__actions">
+        <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
+        <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
+        <a class="header-action" href="cart.html" title="Корзина"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="header-action__label" data-i18n="nav.cart">Корзина</span><span class="header-action__badge" id="cart-count">0</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему"><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       </div>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li><a href="index.html" class="site-nav__link site-nav__link--active" aria-current="page">Главная</a></li>
-          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link">Товар</a></li>
-          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
-          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
-        </ul>
-      </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero__inner">
-        <h1 class="hero__title">Надёжное спасательное снаряжение</h1>
-        <p class="hero__text">Жилеты, круги, канаты, аптечки и сигнальные средства для безопасности на воде и в экстренных ситуациях.</p>
-        <a class="button" href="catalog.html">Перейти в каталог</a>
+    <section class="hero container">
+      <div>
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Сертифицированное оборудование</p>
+        <h1 class="hero__title" data-i18n="hero.title">Спасательное оборудование и спецсигналы для тех, кто спасает</h1>
+        <p class="hero__text" data-i18n="hero.text">ЭФБОСПАС — специализированный магазин спасательного оборудования, систем оповещения и проблесковых маячков для автомобилей и спецтехники. Работаем с подразделениями МЧС, аварийно-спасательными службами и частными покупателями по всей России.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="catalog.html" data-i18n="hero.cta1">Перейти в каталог</a>
+          <a class="button button--outline" href="about.html" data-i18n="hero.cta2">О магазине</a>
+        </div>
+        <ul class="hero__features">
+          <li class="hero__feature"><span class="hero__feature-dot"></span><span data-i18n="hero.feature1">Сертификация РФ</span></li>
+          <li class="hero__feature"><span class="hero__feature-dot"></span><span data-i18n="hero.feature2">Гарантия 24 месяца</span></li>
+          <li class="hero__feature"><span class="hero__feature-dot"></span><span data-i18n="hero.feature3">Установка под ключ</span></li>
+        </ul>
+      </div>
+      <div class="hero__media"><img class="hero__image" src="images/hero.png" alt="Спасательное оборудование ЭФБОСПАС" loading="lazy"></div>
+    </section>
+
+    <!-- АКЦИИ -->
+    <section class="promotions-section container" id="promotions-section">
+      <div class="section__head">
+        <h2 class="section__title">Акции и спецпредложения</h2>
+        <a class="button button--outline button--sm" href="catalog.html" data-i18n="popular.all">Все товары</a>
+      </div>
+      <div id="promotions" class="promotions"></div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+    <section class="section container" id="popular" data-animate>
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="popular.title">Самые популярные товары</h2>
+        <a class="button button--outline button--sm" href="catalog.html"><span data-i18n="popular.all">Все товары</span> →</a>
+      </div>
+
+      <div class="products-grid products-grid--animated" data-animate-cards>
+        <article class="product-card product-card--featured" data-product-card>
+          <div class="product-card__media">
+            <img class="product-card__image" src="images/product-1.png" alt="Проблесковый маячок">
+            <span class="product-card__badge">Хит</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Проблесковый маячок «Сигнал-М»</h3>
+            <p class="product-card__description">Светодиодный маячок с креплением на крышу. Для авто и спецтехники.</p>
+            <div class="product-card__footer">
+              <p class="product-card__price">4 500 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a>
+                <button class="button button--primary button--sm" type="button" data-add-to-cart data-id="flash-m" data-name="Проблесковый маячок «Сигнал-М»" data-price="4500" data-image="images/product-1.png" data-i18n="btn.cart">В корзину</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-card>
+          <div class="product-card__media">
+            <img class="product-card__image" src="images/product-2.png" alt="LED-балка">
+            <span class="product-card__badge">Новинка</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">LED-балка «Сигнал-Про»</h3>
+            <p class="product-card__description">12 светодиодных сегментов, разделены на две половины.</p>
+            <div class="product-card__footer">
+              <p class="product-card__price">12 900 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a>
+                <button class="button button--primary button--sm" type="button" data-add-to-cart data-id="bar-pro" data-name="LED-балка «Сигнал-Про»" data-price="12900" data-image="images/product-2.png" data-i18n="btn.cart">В корзину</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-card>
+          <div class="product-card__media">
+            <img class="product-card__image" src="images/product-3.png" alt="Комплект">
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Комплект проблесковых огней</h3>
+            <p class="product-card__description">4 модуля с монтажным комплектом.</p>
+            <div class="product-card__footer">
+              <p class="product-card__price">8 700 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a>
+                <button class="button button--primary button--sm" type="button" data-add-to-cart data-id="kit-4" data-name="Комплект огней" data-price="8700" data-image="images/product-3.png" data-i18n="btn.cart">В корзину</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-card>
+          <div class="product-card__media">
+            <img class="product-card__image" src="images/product-4.png" alt="Знак">
+            <span class="product-card__badge">Скидка</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Аварийный знак «SOS»</h3>
+            <p class="product-card__description">Светоотражающий знак для аварийной остановки.</p>
+            <div class="product-card__footer">
+              <p class="product-card__price">1 200 ₽</p>
+              <div class="product-card__actions">
+                <a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a>
+                <button class="button button--primary button--sm" type="button" data-add-to-cart data-id="sos" data-name="Аварийный знак SOS" data-price="1200" data-image="images/product-4.png" data-i18n="btn.cart">В корзину</button>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section section--alt" id="advantages">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- 3D-МИГАЛКА -->
+    <section class="section section--muted" id="flashers" data-animate>
       <div class="container">
-        <h2 class="section__title">Почему выбирают нас</h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <h3 class="feature-card__title">Сертифицированные товары</h3>
-            <p class="feature-card__text">Всё снаряжение соответствует требованиям безопасности.</p>
+        <div class="exclusive-banner">
+          <span class="exclusive-banner__badge" data-i18n="flashers.exclusive">🔥 Супер эксклюзив</span>
+          <h2 class="exclusive-banner__title" data-i18n="flashers.title">Новинка в разработке</h2>
+          <p class="exclusive-banner__desc" data-i18n="flashers.desc">Совсем скоро эта модель появится в каталоге, но вы можете опробовать её работу уже сейчас! Покрутите балку — она объёмная.</p>
+        </div>
+        <div class="beacon-3d-wrap">
+          <div class="beacon-3d" id="beacon3d" title="Покрутите мышкой или пальцем">
+            <div class="beacon-3d__body" id="beaconBody">
+              <div class="beacon-3d__cube" id="mainBeacon">
+                <div class="beacon-3d__face beacon-3d__face--front">
+                  <div class="beacon-3d__glass">
+                    <div class="segment-group" data-side="left">
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                    </div>
+                    <div class="beacon-3d__divider"></div>
+                    <div class="segment-group" data-side="right">
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="beacon-3d__face beacon-3d__face--back"></div>
+                <div class="beacon-3d__face beacon-3d__face--top"></div>
+                <div class="beacon-3d__face beacon-3d__face--bottom"></div>
+                <div class="beacon-3d__face beacon-3d__face--left"></div>
+                <div class="beacon-3d__face beacon-3d__face--right"></div>
+              </div>
+            </div>
           </div>
-          <div class="feature-card">
-            <h3 class="feature-card__title">Быстрая доставка</h3>
-            <p class="feature-card__text">Отправляем заказы по всей России в течение 1–2 дней.</p>
+          <p class="beacon-3d__hint" data-i18n="flashers.hint">← Покрутите мышкой или пальцем →</p>
+          <div class="beacon-3d__name">NEW BLUE LED BAR</div>
+          <div class="beacon-3d__model">MODERN LED SYSTEM — 12 СЕГМЕНТОВ</div>
+        </div>
+        <div class="flashers__controls">
+          <div class="flasher__control--mode">
+            <label class="flasher__label" for="mode" data-i18n="flashers.mode">Режим работы</label>
+            <select class="flasher__select" id="mode">
+              <option value="alternate">Поочерёдно: левая / правая</option>
+              <option value="pairs">Две с одной, две с другой</option>
+              <option value="both">Все одновременно</option>
+              <option value="double">Двойная вспышка</option>
+              <option value="pause">Вспышка с паузой</option>
+              <option value="chase">Бегущая волна</option>
+            </select>
           </div>
-          <div class="feature-card">
-            <h3 class="feature-card__title">Помощь в подборе</h3>
-            <p class="feature-card__text">Подскажем, что подойдёт для ваших условий.</p>
+          <div class="flasher__sliders">
+            <div>
+              <label class="flasher__label" for="s1"><span data-i18n="flashers.freq">Частота мигания</span>: <span id="v1">4</span> Гц</label>
+              <input class="flasher__range" id="s1" type="range" min="1" max="12" value="4">
+            </div>
           </div>
+          <div class="flashers__buttons">
+            <button class="button button--primary" id="startBtn" type="button" data-i18n="flashers.start">▶ Запустить</button>
+            <button class="button button--outline" id="stopBtn" type="button" data-i18n="flashers.stop">■ Стоп</button>
+          </div>
+          <p class="flashers__status" id="status" data-i18n="flashers.idle">● Ожидание запуска</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="popular">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="section" id="reviews" data-animate>
       <div class="container">
-        <h2 class="section__title">Популярные товары</h2>
-        <div class="products-grid">
-          <article class="product-card product-card--hit">
-            <span class="product-card__badge product-card__badge--hit">Хит</span>
-            <img class="product-card__image" src="images/vest.png" alt="Оранжевый спасательный жилет с черными ремнями" width="400" height="180">
-            <h3 class="product-card__title">Спасательный жилет</h3>
-            <p class="product-card__text">Универсальный жилет с регулируемыми ремнями и свистком.</p>
-            <p class="product-card__price">2 500 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--new">
-            <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <img class="product-card__image" src="images/circle.png" alt="Оранжево-белый спасательный круг" width="400" height="180">
-            <h3 class="product-card__title">Спасательный круг</h3>
-            <p class="product-card__text">Круг с леером и светоотражающими элементами.</p>
-            <p class="product-card__price">1 800 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--sale">
-            <span class="product-card__badge product-card__badge--sale">Скидка</span>
-            <img class="product-card__image" src="images/rope.png" alt="Спасательный канат с поплавком" width="400" height="180">
-            <h3 class="product-card__title">Конец Александрова</h3>
-            <p class="product-card__text">Спасательный канат с поплавком для подачи утопающему.</p>
-            <p class="product-card__price">1 200 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
-          </article>
+        <h2 class="section__title" data-i18n="reviews.title">Отзывы покупателей</h2>
+        <div class="reviews-carousel" id="reviews-carousel">
+          <div class="reviews-carousel__viewport">
+            <div class="reviews-carousel__track" id="reviews-track">
+              <article class="review-card">
+                <header class="review-card__header"><div class="review-card__avatar">А</div><div><p class="review-card__author">Алексей П.</p><p class="review-card__role">Начальник караула ПСЧ-24</p></div></header>
+                <p class="review-card__text">Заказывали партию маячков для пожарных машин. Все с сертификатами, пришли быстро, уже установили. Светят ярко, видно издалека.</p>
+                <p class="review-card__rating">★★★★★</p>
+              </article>
+              <article class="review-card">
+                <header class="review-card__header"><div class="review-card__avatar">М</div><div><p class="review-card__author">Марина К.</p><p class="review-card__role">Частный покупатель</p></div></header>
+                <p class="review-card__text">Купила комплект для личного авто. Помогли с выбором по телефону, рассказали про установку. Всё работает, очень довольна.</p>
+                <p class="review-card__rating">★★★★★</p>
+              </article>
+              <article class="review-card">
+                <header class="review-card__header"><div class="review-card__avatar">С</div><div><p class="review-card__author">Сергей В.</p><p class="review-card__role">Водитель спецтехники</p></div></header>
+                <p class="review-card__text">Оборудование качественное, всё соответствует описанию. Единственное — доставка в регион заняла 5 дней вместо 3. В остальном — отлично.</p>
+                <p class="review-card__rating">★★★★☆</p>
+              </article>
+              <article class="review-card">
+                <header class="review-card__header"><div class="review-card__avatar">Д</div><div><p class="review-card__author">Дмитрий Н.</p><p class="review-card__role">Руководитель аварийной службы</p></div></header>
+                <p class="review-card__text">Работаем с ЭФБОСПАС уже второй год. Всегда в наличии нужные позиции, документация в порядке, отгрузка быстрая. Рекомендую.</p>
+                <p class="review-card__rating">★★★★★</p>
+              </article>
+            </div>
+          </div>
+          <div class="reviews-carousel__controls">
+            <button class="reviews-carousel__btn" type="button" data-carousel-prev aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+            <div class="reviews-carousel__dots" id="reviews-dots"></div>
+            <button class="reviews-carousel__btn" type="button" data-carousel-next aria-label="Вперед"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="contacts">
-      <div class="container cta">
-        <h2 class="cta__title">Нужна помощь в выборе?</h2>
-        <p class="cta__text">Оставьте заявку — мы свяжемся с вами и поможем подобрать снаряжение.</p>
-        <a class="button" href="order.html">Оставить заявку</a>
       </div>
     </section>
   </main>
 
+  <div class="section-divider" aria-hidden="true"></div>
+
   <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div class="site-footer__col">
-        <a class="site-footer__logo" href="index.html">Спасательное снаряжение</a>
-        <p class="site-footer__copy">© 2026 Спасательное снаряжение.<br>Все права защищены.</p>
+    <div class="site-footer__main container">
+      <div class="site-footer__col--brand">
+        <a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a>
+        <p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p>
+        <p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p>
+        <p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p>
       </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Навигация</h3>
+      <div>
+        <h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3>
         <ul class="site-footer__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="product.html">Карточка товара</a></li>
-          <li><a href="order.html">Оформление заявки</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
+          <li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li>
+          <li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li>
+          <li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li>
         </ul>
       </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Контакты</h3>
+      <div>
+        <h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3>
         <ul class="site-footer__list site-footer__list--contacts">
-          <li>📍 г. Москва, ул. Спасателей, д. 10</li>
-          <li>📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
-          <li>✉️ <a href="mailto:info@rescue-gear.ru">info@rescue-gear.ru</a></li>
-          <li>🕒 Пн–Пт: 9:00–18:00, Сб: 10:00–16:00</li>
+          <li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li>
+          <li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00, Сб: 10:00–16:00</li>
+          <li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li>
         </ul>
       </div>
     </div>
   </footer>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
-
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 </body>
 </html>

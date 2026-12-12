@@ -1,0 +1,357 @@
+/* ==============================
+   АНИМИРОВАННЫЙ ФОН + АНИМАЦИИ
+   ============================== */
+
+/* Цветной фон: оранжево-синие тона, работает в обеих темах */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, var(--color-primary) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, var(--color-blue) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, var(--color-primary) 0%, transparent 60%);
+  background-size: 200% 200%, 200% 200%, 200% 200%;
+  animation: bg-shift 25s ease-in-out infinite;
+  opacity: 0.06;
+  transition: opacity 0.3s ease;
+}
+[data-theme="dark"] .animated-bg {
+  opacity: 0.14;
+}
+
+@keyframes bg-shift {
+  0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+  33%      { background-position: 100% 0%, 0% 100%, 20% 80%; }
+  66%      { background-position: 50% 100%, 50% 0%, 80% 20%; }
+}
+
+/* Плавающие пузыри */
+.animated-bg::before,
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: float-blob 30s ease-in-out infinite;
+}
+.animated-bg::before {
+  width: 40vw;
+  height: 40vw;
+  top: 10%;
+  left: -10%;
+  background: var(--color-primary);
+  opacity: 0.35;
+}
+.animated-bg::after {
+  width: 35vw;
+  height: 35vw;
+  bottom: 10%;
+  right: -10%;
+  background: var(--color-blue);
+  opacity: 0.3;
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+@keyframes float-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(10vw, 5vh) scale(1.1); }
+  66%      { transform: translate(-5vw, 10vh) scale(0.9); }
+}
+
+/* ==============================
+   АНИМАЦИИ ПОЯВЛЕНИЯ
+   ============================== */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-scale {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.5); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-on-scroll.is-visible {
+  opacity: 1;
+}
+
+.animate-fade-up.is-visible    { animation: fade-in-up 0.8s ease forwards; }
+.animate-fade-scale.is-visible { animation: fade-in-scale 0.8s ease forwards; }
+.animate-slide-left.is-visible  { animation: slide-in-left 0.8s ease forwards; }
+.animate-slide-right.is-visible { animation: slide-in-right 0.8s ease forwards; }
+.animate-pop.is-visible         { animation: pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* Задержки для каскада */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* ==============================
+   ЗЕЛЁНЫЕ КНОПКИ (покупка / подтверждение)
+   ============================== */
+
+.button--buy {
+  color: #ffffff;
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+.button--buy:hover {
+  background-color: #0e6b23;
+  border-color: #0e6b23;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(22, 138, 47, 0.35);
+}
+[data-theme="dark"] .button--buy:hover {
+  background-color: #0e6b23;
+}
+
+/* Зелёные бейджи */
+.product-card__badge--new {
+  background-color: var(--color-success);
+}
+
+/* ==============================
+   ПУЛЬСАЦИЯ, СВЕЧЕНИЕ, ШЕЙК
+   ============================== */
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-primary-alpha); }
+  50%      { box-shadow: 0 0 20px 4px var(--color-primary-alpha); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+
+.pulse-on-hover:hover { animation: pulse-soft 1s ease-in-out infinite; }
+.glow-on-hover:hover  { animation: glow-pulse 1.5s ease-in-out infinite; }
+
+/* ==============================
+   АНИМАЦИЯ ЦИФР (счётчики)
+   ============================== */
+
+.stat__value[data-count-to] {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.stat__value.is-counting { opacity: 1; }
+
+/* ==============================
+   КНОПКА ПЕРЕКЛЮЧЕНИЯ ЯЗЫКА
+   ============================== */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.lang-toggle__btn {
+  padding: 4px 8px;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: var(--color-muted);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.lang-toggle__btn:hover { color: var(--color-primary); }
+.lang-toggle__btn.is-active {
+  color: #ffffff;
+  background-color: var(--color-primary);
+}
+
+/* ==============================
+   КАРТОЧКИ ЗАКАЗОВ (личный кабинет)
+   ============================== */
+
+.order-item-card {
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.order-item-card:hover {
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+}
+.order-item-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  flex-wrap: wrap;
+}
+.order-item-card__num {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.order-item-card__status {
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+}
+.order-item-card__status--done {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+.order-item-card__status--pending {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+.order-item-card__date {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0 0 var(--space-sm);
+}
+.order-item-card__sum {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.order-empty {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ==============================
+   HERO-АНИМАЦИЯ (плавающий мяч/картинка)
+   ============================== */
+
+.hero__media {
+  animation: float-media 6s ease-in-out infinite;
+}
+@keyframes float-media {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* Мягкое покачивание эмблемы */
+.site-header__logo-mark {
+  animation: logo-float 4s ease-in-out infinite;
+}
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-3px) rotate(-2deg); }
+}
+
+/* ==============================
+   АНИМАЦИЯ ИКОНОК ABOUT
+   ============================== */
+
+.about-card__icon {
+  animation: icon-bob 3s ease-in-out infinite;
+}
+.about-card:nth-child(2n) .about-card__icon { animation-delay: -0.5s; }
+.about-card:nth-child(3n) .about-card__icon { animation-delay: -1s; }
+@keyframes icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ==============================
+   БЛИК ПО КАРТОЧКАМ
+   ============================== */
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+}
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.product-card:hover::before {
+  left: 150%;
+}
+
+/* ==============================
+   RIPPLE НА КНОПКАХ
+   ============================== */
+
+.button {
+  position: relative;
+  overflow: hidden;
+}
+.button__ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple-effect 0.6s ease-out;
+  pointer-events: none;
+}
+@keyframes ripple-effect {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Уменьшить анимации для пользователей с настройкой */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

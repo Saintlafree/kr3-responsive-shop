@@ -1,123 +1,121 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Спасательный жилет — Спасательное снаряжение</title>
-  <meta name="description" content="Спасательный жилет с регулируемыми ремнями и свистком. Характеристики, цена, оформление заявки.">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LED-балка «Сигнал-Про» — эксклюзивная модель.">
+  <title>LED-балка «Сигнал-Про» — ЭФБОСПАС</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var initial = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      var fs = localStorage.getItem('font-size');
+      if (fs) { var sizes = { small: 0.875, normal: 1, large: 1.15 }; document.documentElement.style.setProperty('--font-scale', sizes[fs] || 1); }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
-  <div class="progress-bar" id="progress-bar"></div>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+  <div class="mchs-banner"><p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p></div>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <div class="site-header__brand">
-        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-      </div>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li><a href="index.html" class="site-nav__link">Главная</a></li>
-          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link site-nav__link--active" aria-current="page">Товар</a></li>
-          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
-          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
-        </ul>
-      </nav>
+  <header class="site-header"><div class="site-header__inner container">
+    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
+    <nav class="site-nav"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-nav__link site-nav__link--active" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li></ul></nav>
+    <div class="site-header__actions">
+      <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
+      <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
+      <a class="header-action" href="cart.html" title="Корзина"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="header-action__label" data-i18n="nav.cart">Корзина</span><span class="header-action__badge" id="cart-count">0</span></a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема"><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
     </div>
-  </header>
+  </div></header>
 
-  <main class="container">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <ol class="breadcrumbs__list">
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="catalog.html">Каталог</a></li>
-        <li aria-current="page">Спасательный жилет</li>
-      </ol>
-    </nav>
+  <nav class="breadcrumbs"><ol><li><a href="index.html" data-i18n="nav.home">Главная</a></li><li><a href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li aria-current="page">LED-балка «Сигнал-Про»</li></ol></nav>
 
-    <section class="product-detail">
-      <img 
-        class="product-detail__image" 
-        src="images/vest.png" 
-        srcset="images/vest.png 800w, images/vest.png 400w" 
-        sizes="(max-width: 768px) 100vw, 50vw" 
-        alt="Оранжевый спасательный жилет с черными ремнями" 
-        width="800" 
-        height="600" 
-        loading="lazy"
-      >
-      <div class="product-detail__info">
-        <h1 class="product-detail__title">Спасательный жилет</h1>
-        <p class="product-detail__price">2 500 руб.</p>
-        <p class="product-detail__description">
-          Универсальный спасательный жилет для взрослых. Регулируемые ремни, свисток,
-          светоотражающие элементы. Подходит для рыбалки, водного туризма и спасательных служб.
-        </p>
-        <div class="product-detail__actions">
-          <a class="button" href="order.html">Оформить заявку</a>
-          <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
+  <main>
+    <section class="container">
+      <div class="product-detail">
+        <div class="product-gallery">
+          <img class="product-gallery__image" src="images/product-2.png" alt="LED-балка">
+          <span class="product-gallery__badge">Хит</span>
+        </div>
+        <div class="product-info">
+          <h1 class="product-info__title">LED-балка «Сигнал-Про»</h1>
+          <p class="product-info__sku">Артикул: BAR-PRO-12</p>
+          <div class="product-info__price">
+            <span class="product-info__price-current">12 900 ₽</span>
+            <span class="product-info__price-old">14 900 ₽</span>
+          </div>
+          <p class="product-info__stock"><span class="product-info__stock-dot"></span>В наличии на складе</p>
+          <div class="product-info__actions">
+            <button class="button button--primary" type="button" data-add-to-cart data-id="bar-pro" data-name="LED-балка «Сигнал-Про»" data-price="12900" data-image="images/product-2.png" data-i18n="btn.cart">В корзину</button>
+            <button class="button button--outline" type="button" data-open-order data-product="LED-балка «Сигнал-Про»" data-i18n="btn.order">Заказать</button>
+          </div>
+          <ul class="product-info__features">
+            <li class="product-info__feature">Сертификация ГОСТ Р</li>
+            <li class="product-info__feature">Гарантия 24 месяца</li>
+            <li class="product-info__feature">12 светодиодных сегментов</li>
+            <li class="product-info__feature">6 режимов работы</li>
+            <li class="product-info__feature">Монтаж на крышу</li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <section class="section">
-      <h2 class="section__title">Характеристики</h2>
-      <div class="table-wrapper">
-        <table class="product-table">
-          <caption>Технические характеристики товара</caption>
-          <thead>
-            <tr>
-              <th scope="col">Параметр</th>
-              <th scope="col">Значение</th>
-            </tr>
-          </thead>
+      <section class="product-section">
+        <h2 class="product-section__title">Характеристики</h2>
+        <div class="table-wrapper"><table class="product-table">
+          <caption>Технические характеристики</caption>
           <tbody>
-            <tr><td>Категория</td><td>Спасательные жилеты</td></tr>
-            <tr><td>Материал</td><td>Нейлон 420D</td></tr>
-            <tr><td>Цвет</td><td>Оранжевый</td></tr>
-            <tr><td>Размер</td><td>Универсальный (регулируется)</td></tr>
-            <tr><td>Наличие</td><td>В наличии</td></tr>
-            <tr><td>Гарантия</td><td>12 месяцев</td></tr>
+            <tr><th>Категория</th><td>LED-балка</td></tr>
+            <tr><th>Цвет свечения</th><td>Синий</td></tr>
+            <tr><th>Сегментов</th><td>12 (по 6 с каждой стороны)</td></tr>
+            <tr><th>Режимы работы</th><td>6</td></tr>
+            <tr><th>Напряжение</th><td>12 / 24 В</td></tr>
+            <tr><th>Класс защиты</th><td>IP 65</td></tr>
+            <tr><th>Габариты</th><td>1200 × 120 × 45 мм</td></tr>
+            <tr><th>Вес</th><td>2,8 кг</td></tr>
+            <tr><th>Страна</th><td>Россия</td></tr>
           </tbody>
-        </table>
-      </div>
+        </table></div>
+      </section>
+
+      <section class="product-section">
+        <h2 class="product-section__title">Описание</h2>
+        <p>LED-балка «Сигнал-Про» — современная модель для установки на крышу автомобилей и спецтехники. 12 мощных светодиодов разделены на две половины для поочерёдного мигания, как у спасательных служб.</p>
+        <p>Корпус из ударопрочного полимера и алюминия. Стекло — поликарбонат. Класс влагозащиты IP65.</p>
+        <p>В комплекте: балка, крепление, жгут проводов, пульт, инструкция.</p>
+      </section>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div class="site-footer__col">
-        <a class="site-footer__logo" href="index.html">Спасательное снаряжение</a>
-        <p class="site-footer__copy">© 2026 Спасательное снаряжение.<br>Все права защищены.</p>
-      </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Навигация</h3>
-        <ul class="site-footer__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="product.html">Карточка товара</a></li>
-          <li><a href="order.html">Оформление заявки</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-        </ul>
-      </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Контакты</h3>
-        <ul class="site-footer__list site-footer__list--contacts">
-          <li>📍 г. Москва, ул. Спасателей, д. 10</li>
-          <li>📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
-          <li>✉️ <a href="mailto:info@rescue-gear.ru">info@rescue-gear.ru</a></li>
-          <li>🕒 Пн–Пт: 9:00–18:00, Сб: 10:00–16:00</li>
-        </ul>
-      </div>
+  <div class="section-divider"></div>
+
+  <footer class="site-footer"><div class="site-footer__main container">
+    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li></ul></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3><ul class="site-footer__list site-footer__list--contacts"><li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li><li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li><li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00</li><li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li></ul></div>
+  </div></footer>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+
+  <dialog class="order-dialog" id="order-dialog">
+    <div class="order-dialog__inner">
+      <header class="order-dialog__header"><h2 class="order-dialog__title">Оформление заявки</h2><button class="order-dialog__close" id="close-order-dialog" aria-label="Закрыть">×</button></header>
+      <form class="order-form" id="order-form" novalidate>
+        <input id="selected-product" type="hidden">
+        <div class="order-form__field"><label class="order-form__label">Имя</label><input class="order-form__input" id="order-name" type="text" required></div>
+        <div class="order-form__field"><label class="order-form__label">Телефон</label><input class="order-form__input" id="order-phone" type="tel" required></div>
+        <div class="order-form__field"><label class="order-form__label">E-mail</label><input class="order-form__input" id="order-email" type="email"></div>
+        <div class="order-form__field"><label class="order-form__label">Комментарий</label><textarea class="order-form__textarea" id="order-comment" rows="3"></textarea></div>
+        <div class="order-form__field order-form__field--checkbox"><label class="order-form__checkbox-label"><input class="order-form__checkbox" type="checkbox" required>Согласен на обработку данных</label></div>
+        <div class="order-form__actions"><button class="button button--outline" type="button" id="cancel-order-dialog" data-i18n="btn.cancel">Отмена</button><button class="button button--primary" type="submit" data-i18n="btn.send">Отправить</button></div>
+      </form>
+      <p class="order-form__success" id="order-success" hidden>Заявка отправлена!</p>
     </div>
-  </footer>
-
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
-
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  </dialog>
 </body>
 </html>

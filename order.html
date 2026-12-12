@@ -1,154 +1,126 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Оформление заявки — Спасательное снаряжение</title>
-  <meta name="description" content="Форма оформления заявки на спасательное снаряжение.">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Оформление заказа в ЭФБОСПАС.">
+  <title>Оформление заказа — ЭФБОСПАС</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var initial = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      var fs = localStorage.getItem('font-size');
+      if (fs) { var sizes = { small: 0.875, normal: 1, large: 1.15 }; document.documentElement.style.setProperty('--font-scale', sizes[fs] || 1); }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
-  <div class="progress-bar" id="progress-bar"></div>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+  <div class="mchs-banner"><p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p></div>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <div class="site-header__brand">
-        <a class="site-logo" href="index.html">Спасательное снаряжение</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-      </div>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li><a href="index.html" class="site-nav__link">Главная</a></li>
-          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link">Товар</a></li>
-          <li><a href="order.html" class="site-nav__link site-nav__link--active" aria-current="page">Заказ</a></li>
-          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
-        </ul>
-      </nav>
+  <header class="site-header"><div class="site-header__inner container">
+    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
+    <nav class="site-nav"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-nav__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li></ul></nav>
+    <div class="site-header__actions">
+      <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
+      <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
+      <a class="header-action" href="cart.html" title="Корзина"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="header-action__label" data-i18n="nav.cart">Корзина</span><span class="header-action__badge" id="cart-count">0</span></a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема"><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
     </div>
-  </header>
+  </div></header>
 
-  <main class="container">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <ol class="breadcrumbs__list">
-        <li><a href="index.html">Главная</a></li>
-        <li aria-current="page">Оформление заявки</li>
-      </ol>
-    </nav>
+  <nav class="breadcrumbs"><ol><li><a href="index.html" data-i18n="nav.home">Главная</a></li><li><a href="cart.html" data-i18n="nav.cart">Корзина</a></li><li aria-current="page" data-i18n="order.title">Оформление заказа</li></ol></nav>
 
-    <h1 class="page-title">Оформление заявки</h1>
+  <main>
+    <div class="container order-page">
+      <div class="page-head">
+        <h1 class="page-head__title" data-i18n="order.title">Оформление заказа</h1>
+        <p class="page-head__desc" data-i18n="order.desc">Заполните форму — менеджер свяжется с вами для подтверждения заказа.</p>
+      </div>
 
-    <div class="order-layout">
-      <section class="order-form-wrapper">
-        <form class="form order-form" id="order-page-form" novalidate>
-          <div class="form__row">
-            <div class="form__group">
-              <label class="form__label" for="op-name">Имя <span class="form__required">*</span></label>
-              <input class="form__input" id="op-name" name="name" type="text" required placeholder="Иван Иванов">
-              <span class="form-error"></span>
+      <div class="order-layout">
+        <div class="order-form-section" id="order-form-section">
+          <form id="order-page-form" novalidate>
+            <fieldset class="order-form__group">
+              <legend data-i18n="order.contacts">Контактные данные</legend>
+              <div class="order-form__grid">
+                <div class="order-form__field"><label class="order-form__label" data-i18n="order.name">Имя и фамилия *</label><input class="order-form__input" id="ord-name" name="name" type="text" minlength="2" required></div>
+                <div class="order-form__field"><label class="order-form__label" data-i18n="order.phone">Телефон *</label><input class="order-form__input" id="ord-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required></div>
+                <div class="order-form__field"><label class="order-form__label" data-i18n="order.email">E-mail *</label><input class="order-form__input" id="ord-email" name="email" type="email" required></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="order-form__group">
+              <legend data-i18n="order.delivery_title">Способ доставки</legend>
+              <div class="order-form__radios">
+                <label class="order-form__radio"><input type="radio" name="delivery" value="pickup" checked><span data-i18n="order.pickup">Самовывоз (бесплатно)</span></label>
+                <label class="order-form__radio"><input type="radio" name="delivery" value="moscow"><span data-i18n="order.moscow">Курьер по Москве — 500 ₽</span></label>
+                <label class="order-form__radio"><input type="radio" name="delivery" value="russia"><span data-i18n="order.russia">Транспортная компания</span></label>
+              </div>
+              <div class="order-form__field"><label class="order-form__label" data-i18n="order.address">Адрес доставки</label><textarea class="order-form__textarea" id="ord-address" name="address" rows="2"></textarea></div>
+            </fieldset>
+
+            <fieldset class="order-form__group">
+              <legend data-i18n="order.payment_title">Способ оплаты</legend>
+              <div class="order-form__radios">
+                <label class="order-form__radio"><input type="radio" name="payment" value="card" checked><span data-i18n="order.pay_card">Картой онлайн</span></label>
+                <label class="order-form__radio"><input type="radio" name="payment" value="cash"><span data-i18n="order.pay_cash">Наличными</span></label>
+                <label class="order-form__radio"><input type="radio" name="payment" value="invoice"><span data-i18n="order.pay_invoice">По счёту</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="order-form__group">
+              <legend data-i18n="order.comment_title">Комментарий к заказу</legend>
+              <div class="order-form__field"><textarea class="order-form__textarea" id="ord-comment" name="comment" rows="3" data-i18n-placeholder="order.comment_ph"></textarea></div>
+            </fieldset>
+
+            <label class="order-form__checkbox"><input type="checkbox" name="agreement" required><span data-i18n="order.agreement">Я согласен с условиями обработки персональных данных</span></label>
+
+            <button class="button button--primary order-form__submit" type="submit" data-i18n="order.confirm">Подтвердить заказ</button>
+          </form>
+
+          <div class="order-success" id="order-success" hidden>
+            <h2 data-i18n="order.success_title">✓ Заказ оформлен</h2>
+            <p><span data-i18n="order.success_num">Номер вашего заказа:</span> <strong id="order-number">—</strong></p>
+            <p data-i18n="order.success_info">Менеджер свяжется с вами в ближайшее время для подтверждения.</p>
+            <div class="order-success__actions">
+              <a class="button button--primary" href="index.html" data-i18n="btn.back">На главную</a>
+              <a class="button button--outline" href="catalog.html" data-i18n="btn.continue">Продолжить покупки</a>
             </div>
-            <div class="form__group">
-              <label class="form__label" for="op-phone">Телефон <span class="form__required">*</span></label>
-              <input class="form__input" id="op-phone" name="phone" type="tel" required placeholder="+7 (999) 123-45-67">
-              <span class="form-error"></span>
-            </div>
           </div>
+        </div>
 
-          <div class="form__group">
-            <label class="form__label" for="op-email">Email <span class="form__required">*</span></label>
-            <input class="form__input" id="op-email" name="email" type="email" required placeholder="you@example.com">
-            <span class="form-error"></span>
+        <aside class="order-summary" id="order-summary">
+          <h2 data-i18n="order.your_order">Ваш заказ</h2>
+          <ul class="order-summary__list" id="order-items"></ul>
+          <div class="order-summary__row"><span data-i18n="cart.subtotal">Товары</span><span id="order-subtotal">0 ₽</span></div>
+          <div class="order-summary__row"><span data-i18n="cart.delivery">Доставка</span><span id="order-delivery">0 ₽</span></div>
+
+          <div class="coupon-box">
+            <input type="text" id="coupon-code" placeholder="ПРОМОКОД" aria-label="Промокод">
+            <button type="button" id="coupon-apply">Применить</button>
           </div>
+          <p class="coupon-message" id="coupon-message"></p>
 
-          <div class="form__row">
-            <div class="form__group">
-              <label class="form__label" for="op-product">Товар <span class="form__required">*</span></label>
-              <select class="form__input" id="op-product" name="product" required>
-                <option value="">— Выберите товар —</option>
-                <option value="vest">Спасательный жилет — 2 500 ₽</option>
-                <option value="circle">Спасательный круг — 1 800 ₽</option>
-                <option value="rope">Конец Александрова — 1 200 ₽</option>
-                <option value="medkit">Аптечка первой помощи — 3 500 ₽</option>
-                <option value="flashlight">Сигнальный фонарь — 900 ₽</option>
-                <option value="flare">Ракетница сигнальная — 4 500 ₽</option>
-              </select>
-              <span class="form-error"></span>
-            </div>
-            <div class="form__group">
-              <label class="form__label" for="op-qty">Количество <span class="form__required">*</span></label>
-              <input class="form__input" id="op-qty" name="quantity" type="number" min="1" value="1" required>
-              <span class="form-error"></span>
-            </div>
-          </div>
-
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Способ получения</legend>
-            <label class="filters-form__label"><input type="radio" name="delivery" value="pickup" checked> Самовывоз</label>
-            <label class="filters-form__label"><input type="radio" name="delivery" value="courier"> Курьером по Москве</label>
-            <label class="filters-form__label"><input type="radio" name="delivery" value="post"> Почтой России</label>
-          </fieldset>
-
-          <div class="form__group">
-            <label class="form__label" for="op-comment">Комментарий</label>
-            <textarea class="form__input form__textarea" id="op-comment" name="comment" rows="4" placeholder="Дополнительные пожелания к заказу"></textarea>
-          </div>
-
-          <div class="form__group">
-            <label class="form__checkbox">
-              <input type="checkbox" id="op-consent" name="consent" required>
-              <span>Согласен с обработкой персональных данных <span class="form__required">*</span></span>
-            </label>
-            <span class="form-error"></span>
-          </div>
-
-          <button class="button" type="submit">Отправить заявку</button>
-        </form>
-      </section>
-
-      <aside class="order-summary">
-        <h2 class="order-summary__title">Ваша заявка</h2>
-        <ul class="order-summary__list">
-          <li class="order-summary__item">Товар: <strong id="summary-product">не выбран</strong></li>
-          <li class="order-summary__item">Количество: <strong id="summary-qty">1</strong></li>
-          <li class="order-summary__item">Способ: <strong id="summary-delivery">самовывоз</strong></li>
-        </ul>
-        <p class="order-summary__total">Менеджер свяжется с вами для уточнения стоимости доставки.</p>
-      </aside>
+          <div class="order-summary__row order-summary__row--total"><span data-i18n="cart.total">Итого</span><span id="order-total">0 ₽</span></div>
+        </aside>
+      </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div class="site-footer__col">
-        <a class="site-footer__logo" href="index.html">Спасательное снаряжение</a>
-        <p class="site-footer__copy">© 2026 Спасательное снаряжение.<br>Все права защищены.</p>
-      </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Навигация</h3>
-        <ul class="site-footer__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="product.html">Карточка товара</a></li>
-          <li><a href="order.html">Оформление заявки</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-        </ul>
-      </div>
-      <div class="site-footer__col">
-        <h3 class="site-footer__title">Контакты</h3>
-        <ul class="site-footer__list site-footer__list--contacts">
-          <li>📍 г. Москва, ул. Спасателей, д. 10</li>
-          <li>📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
-          <li>✉️ <a href="mailto:info@rescue-gear.ru">info@rescue-gear.ru</a></li>
-          <li>🕒 Пн–Пт: 9:00–18:00, Сб: 10:00–16:00</li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+  <div class="section-divider"></div>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+  <footer class="site-footer"><div class="site-footer__main container">
+    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li></ul></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3><ul class="site-footer__list site-footer__list--contacts"><li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li><li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li><li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00</li><li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li></ul></div>
+  </div></footer>
 
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <button class="scroll-top" id="scroll-top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 </body>
 </html>

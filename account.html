@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет ЭФБОСПАС.">
+  <title>Личный кабинет — ЭФБОСПАС</title>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var initial = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initial);
+      var fs = localStorage.getItem('font-size');
+      if (fs) { var sizes = { small: 0.875, normal: 1, large: 1.15 }; document.documentElement.style.setProperty('--font-scale', sizes[fs] || 1); }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+  <div class="mchs-banner"><p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p></div>
+
+  <header class="site-header"><div class="site-header__inner container">
+    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
+    <nav class="site-nav"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-nav__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li></ul></nav>
+    <div class="site-header__actions">
+      <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
+      <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
+      <a class="header-action" href="cart.html" title="Корзина"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="header-action__label" data-i18n="nav.cart">Корзина</span><span class="header-action__badge" id="cart-count">0</span></a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема"><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    </div>
+  </div></header>
+
+  <nav class="breadcrumbs"><ol><li><a href="index.html" data-i18n="nav.home">Главная</a></li><li aria-current="page" data-i18n="nav.account">Личный кабинет</li></ol></nav>
+
+  <main>
+    <div class="account-page">
+      <h1 class="page-head__title" style="text-align:center;margin-bottom:var(--space-lg);" data-i18n="account.title">Личный кабинет</h1>
+      <div class="account-tabs">
+        <button class="account-tab" data-tab="login" data-i18n="account.login">Вход</button>
+        <button class="account-tab" data-tab="register" data-i18n="account.register">Регистрация</button>
+        <button class="account-tab" data-tab="profile" data-i18n="account.profile">Профиль</button>
+        <button class="account-tab" data-tab="orders" data-i18n="account.orders">Мои заказы</button>
+        <button class="account-tab" data-tab="settings" data-i18n="account.settings">Настройки</button>
+      </div>
+
+      <div class="account-panel" data-panel="login">
+        <form class="account-form" id="login-form" novalidate>
+          <div class="account-form__field"><label class="account-form__label">E-mail</label><input class="account-form__input" name="login-email" type="email" required></div>
+          <div class="account-form__field"><label class="account-form__label">Пароль</label><input class="account-form__input" name="login-password" type="password" required></div>
+          <button class="button button--primary account-form__submit" type="submit" data-i18n="btn.login">Войти</button>
+        </form>
+      </div>
+
+      <div class="account-panel" data-panel="register">
+        <form class="account-form" id="register-form" novalidate>
+          <div class="account-form__field"><label class="account-form__label" data-i18n="account.settings_name">Имя</label><input class="account-form__input" name="reg-name" type="text" required></div>
+          <div class="account-form__field"><label class="account-form__label" data-i18n="account.settings_email">E-mail</label><input class="account-form__input" name="reg-email" type="email" required></div>
+          <div class="account-form__field"><label class="account-form__label" data-i18n="account.settings_phone">Телефон</label><input class="account-form__input" name="reg-phone" type="tel"></div>
+          <div class="account-form__field"><label class="account-form__label">Пароль</label><input class="account-form__input" name="reg-password" type="password" minlength="6" required></div>
+          <label class="account-form__checkbox"><input type="checkbox" required><span data-i18n="order.agreement">Согласен с условиями обработки персональных данных</span></label>
+          <button class="button button--primary account-form__submit" type="submit" data-i18n="btn.register">Зарегистрироваться</button>
+        </form>
+      </div>
+
+      <div class="account-panel" data-panel="profile">
+        <div class="account-profile">
+          <div class="account-profile__head">
+            <div class="account-profile__avatar" data-user-avatar>?</div>
+            <div><p class="account-profile__name" data-user-name>—</p><p class="account-profile__email" data-user-email>—</p></div>
+          </div>
+          <ul class="account-profile__list">
+            <li><a href="cart.html">🛒 <span data-i18n="account.my_cart">Моя корзина</span></a></li>
+            <li><a href="#" data-goto="orders">📦 <span data-i18n="account.my_orders">Мои заказы</span></a></li>
+            <li><a href="#" data-goto="settings">⚙️ <span data-i18n="account.my_settings">Настройки профиля</span></a></li>
+            <li><a href="#" data-logout>🚪 <span data-i18n="nav.logout">Выйти</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="account-panel" data-panel="orders"><div class="orders-list" id="orders-list"></div></div>
+
+      <div class="account-panel" data-panel="settings">
+        <form id="settings-form" class="account-form" novalidate>
+          <h3 class="settings-group__title" data-i18n="account.settings_personal">Личные данные</h3>
+          <div class="account-form__field"><label class="account-form__label" data-i18n="account.settings_name">Имя</label><input class="account-form__input" name="set-name" type="text"></div>
+          <div class="account-form__field"><label class="account-form__label" data-i18n="account.settings_email">E-mail</label><input class="account-form__input" name="set-email" type="email"></div>
+          <div class="account-form__field"><label class="account-form__label" data-i18n="account.settings_phone">Телефон</label><input class="account-form__input" name="set-phone" type="tel"></div>
+          <button class="button button--primary account-form__submit" type="submit" data-i18n="btn.save">Сохранить</button>
+        </form>
+        <div class="settings-group" style="margin-top:var(--space-lg);">
+          <h3 class="settings-group__title" data-i18n="account.settings_appearance">Оформление</h3>
+          <div class="settings-row"><span class="settings-row__label" data-i18n="account.settings_theme">Тёмная тема</span><label class="switch"><input type="checkbox" data-switch-theme><span class="switch__slider"></span></label></div>
+          <div class="settings-row"><span class="settings-row__label" data-i18n="account.settings_lang">Язык интерфейса</span><div class="lang-toggle"><button class="lang-toggle__btn is-active" type="button" data-lang-set="ru">RU</button><button class="lang-toggle__btn" type="button" data-lang-set="en">EN</button></div></div>
+          <div class="settings-row"><span class="settings-row__label" data-i18n="account.settings_font">Размер шрифта</span><div class="lang-toggle"><button class="lang-toggle__btn" type="button" data-font-size="small">A</button><button class="lang-toggle__btn is-active" type="button" data-font-size="normal">A</button><button class="lang-toggle__btn" type="button" data-font-size="large">A</button></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="section-divider"></div>
+
+  <footer class="site-footer"><div class="site-footer__main container">
+    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li></ul></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3><ul class="site-footer__list site-footer__list--contacts"><li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li><li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li><li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00</li><li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li></ul></div>
+  </div></footer>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+
+  <script>
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector(`.account-tab[data-tab="${btn.dataset.goto}"]`)?.click();
+      });
+    });
+  </script>
+</body>
+</html>

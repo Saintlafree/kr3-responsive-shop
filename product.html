@@ -16,16 +16,23 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/responsive-additions.css">
+  <link rel="stylesheet" href="css/react-features.css">
   <script src="js/main.js" defer></script>
   <script src="js/features.js" defer></script>
+  <script src="js/burger.js" defer></script>
+  <script src="js/beacon-extended.js" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
   <div class="mchs-banner"><p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p></div>
 
   <header class="site-header"><div class="site-header__inner container">
-    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
+    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="Логотип магазина спасательного оборудования ЭФБОСПАС — Предотвращение. Спасение. Помощь." width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
     <nav class="site-nav"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-nav__link site-nav__link--active" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li></ul></nav>
+    <button class="burger-menu" id="burger-menu" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <div class="site-header__actions">
       <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
       <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
@@ -40,7 +47,7 @@
     <section class="container">
       <div class="product-detail">
         <div class="product-gallery">
-          <img class="product-gallery__image" src="images/product-2.png" alt="LED-балка">
+          <img class="product-gallery__image" src="images/product-2.png" alt="LED-балка «Сигнал-Про» — светодиодная балка синего цвета с 12 сегментами для установки на крышу автомобиля">
           <span class="product-gallery__badge">Хит</span>
         </div>
         <div class="product-info">
@@ -89,33 +96,128 @@
         <p>Корпус из ударопрочного полимера и алюминия. Стекло — поликарбонат. Класс влагозащиты IP65.</p>
         <p>В комплекте: балка, крепление, жгут проводов, пульт, инструкция.</p>
       </section>
+
+      <!-- 3D-БАЛКА (расширенная: 12 режимов + цвет на каждую сторону) -->
+      <section class="product-section" data-beacon-section>
+        <h2 class="product-section__title">Интерактивная 3D-балка</h2>
+        <p class="page-head__desc" style="margin-bottom: 24px;">Покрутите балку мышкой или пальцем. Попробуйте разные режимы и цвета для каждой стороны — так же будет работать и реальная LED-балка.</p>
+
+        <div class="beacon-3d-wrap">
+          <div class="beacon-3d" title="Покрутите мышкой или пальцем">
+            <div class="beacon-3d__body">
+              <div class="beacon-3d__cube">
+                <div class="beacon-3d__face beacon-3d__face--front">
+                  <div class="beacon-3d__glass">
+                    <div class="segment-group" data-side="left">
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                    </div>
+                    <div class="beacon-3d__divider"></div>
+                    <div class="segment-group" data-side="right">
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                      <div class="segment"></div><div class="segment"></div><div class="segment"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="beacon-3d__face beacon-3d__face--back"></div>
+                <div class="beacon-3d__face beacon-3d__face--top"></div>
+                <div class="beacon-3d__face beacon-3d__face--bottom"></div>
+                <div class="beacon-3d__face beacon-3d__face--left"></div>
+                <div class="beacon-3d__face beacon-3d__face--right"></div>
+              </div>
+            </div>
+          </div>
+          <p class="beacon-3d__hint">← Покрутите мышкой или пальцем →</p>
+          <div class="beacon-3d__name">SIGNAL-PRO LED BAR</div>
+          <div class="beacon-3d__model">MODERN LED SYSTEM — 12 СЕГМЕНТОВ</div>
+        </div>
+
+        <div class="flashers__controls">
+          <div class="flasher__control--mode">
+            <label class="flasher__label" for="mode-product">Режим работы</label>
+            <select class="flasher__select" id="mode-product" data-beacon-mode>
+              <option value="alternate">Поочерёдно: левая / правая</option>
+              <option value="pairs">Две с одной, две с другой</option>
+              <option value="both">Все одновременно</option>
+              <option value="double">Двойная вспышка</option>
+              <option value="pause">Вспышка с паузой</option>
+              <option value="chase">Бегущая волна</option>
+              <option value="strobe">Хаотичный строб</option>
+              <option value="triple">Тройная вспышка</option>
+              <option value="wave-reverse">Обратная волна</option>
+              <option value="pulse">Плавная пульсация</option>
+              <option value="random">Случайный порядок</option>
+              <option value="alternate-fast">Быстрое поочерёдное</option>
+            </select>
+          </div>
+
+          <!-- Цвета: левая и правая сторона -->
+          <div class="flasher__control--colors">
+            <div class="flasher__color-row">
+              <div class="flasher__color-side">
+                <span class="flasher__color-side-label">Цвет слева</span>
+                <div class="color-swatches" data-color-target="left">
+                  <button type="button" class="color-swatch is-active" data-color="#1565ff" style="--c:#1565ff" aria-label="Синий"></button>
+                  <button type="button" class="color-swatch" data-color="#e53935" style="--c:#e53935" aria-label="Красный"></button>
+                  <button type="button" class="color-swatch" data-color="#ff8a00" style="--c:#ff8a00" aria-label="Оранжевый"></button>
+                  <button type="button" class="color-swatch" data-color="#00e676" style="--c:#00e676" aria-label="Зелёный"></button>
+                  <button type="button" class="color-swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="Белый"></button>
+                </div>
+              </div>
+              <div class="flasher__color-side">
+                <span class="flasher__color-side-label">Цвет справа</span>
+                <div class="color-swatches" data-color-target="right">
+                  <button type="button" class="color-swatch" data-color="#1565ff" style="--c:#1565ff" aria-label="Синий"></button>
+                  <button type="button" class="color-swatch is-active" data-color="#e53935" style="--c:#e53935" aria-label="Красный"></button>
+                  <button type="button" class="color-swatch" data-color="#ff8a00" style="--c:#ff8a00" aria-label="Оранжевый"></button>
+                  <button type="button" class="color-swatch" data-color="#00e676" style="--c:#00e676" aria-label="Зелёный"></button>
+                  <button type="button" class="color-swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="Белый"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flasher__sliders">
+            <div>
+              <label class="flasher__label" for="s1-product">Частота мигания: <span id="v1-product" data-beacon-freq-label>4</span> Гц</label>
+              <input class="flasher__range" id="s1-product" data-beacon-freq type="range" min="1" max="12" value="4">
+            </div>
+          </div>
+          <div class="flashers__buttons">
+            <button class="button button--primary" id="startBtn-product" data-beacon-start type="button">▶ Запустить</button>
+            <button class="button button--outline" id="stopBtn-product" data-beacon-stop type="button">■ Стоп</button>
+          </div>
+          <p class="flashers__status" id="status-product" data-beacon-status>● Ожидание запуска</p>
+        </div>
+      </section>
+
+      <!-- КОНФИГУРАТОР LED-БАЛКИ (React) -->
+      <section class="product-section">
+        <div id="bar-configurator"></div>
+      </section>
+
+      <!-- КАЛЬКУЛЯТОР МОНТАЖА (React) -->
+      <section class="product-section">
+        <div id="install-calculator"></div>
+      </section>
     </section>
   </main>
 
   <div class="section-divider"></div>
 
   <footer class="site-footer"><div class="site-footer__main container">
-    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
-    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li></ul></div>
+    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="Логотип магазина спасательного оборудования ЭФБОСПАС — Предотвращение. Спасение. Помощь." width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li></ul></div>
     <div><h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3><ul class="site-footer__list site-footer__list--contacts"><li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li><li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li><li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00</li><li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li></ul></div>
-  </div></footer>
+  </div>
+  <div class="site-footer__bottom"><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
+  </footer>
 
   <button class="scroll-top" id="scroll-top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 
-  <dialog class="order-dialog" id="order-dialog">
-    <div class="order-dialog__inner">
-      <header class="order-dialog__header"><h2 class="order-dialog__title">Оформление заявки</h2><button class="order-dialog__close" id="close-order-dialog" aria-label="Закрыть">×</button></header>
-      <form class="order-form" id="order-form" novalidate>
-        <input id="selected-product" type="hidden">
-        <div class="order-form__field"><label class="order-form__label">Имя</label><input class="order-form__input" id="order-name" type="text" required></div>
-        <div class="order-form__field"><label class="order-form__label">Телефон</label><input class="order-form__input" id="order-phone" type="tel" required></div>
-        <div class="order-form__field"><label class="order-form__label">E-mail</label><input class="order-form__input" id="order-email" type="email"></div>
-        <div class="order-form__field"><label class="order-form__label">Комментарий</label><textarea class="order-form__textarea" id="order-comment" rows="3"></textarea></div>
-        <div class="order-form__field order-form__field--checkbox"><label class="order-form__checkbox-label"><input class="order-form__checkbox" type="checkbox" required>Согласен на обработку данных</label></div>
-        <div class="order-form__actions"><button class="button button--outline" type="button" id="cancel-order-dialog" data-i18n="btn.cancel">Отмена</button><button class="button button--primary" type="submit" data-i18n="btn.send">Отправить</button></div>
-      </form>
-      <p class="order-form__success" id="order-success" hidden>Заявка отправлена!</p>
-    </div>
-  </dialog>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+  <script src="js/react-features.js" defer></script>
 </body>
 </html>

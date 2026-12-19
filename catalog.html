@@ -16,21 +16,27 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/responsive-additions.css">
+  <link rel="stylesheet" href="css/react-features.css">
   <script src="js/main.js" defer></script>
   <script src="js/features.js" defer></script>
+  <script src="js/burger.js" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
   <div class="mchs-banner"><p class="mchs-banner__motto">Предотвращение. Спасение. Помощь.</p></div>
 
   <header class="site-header"><div class="site-header__inner container">
-    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
+    <a class="site-header__logo" href="index.html"><span class="site-header__logo-mark"><img class="site-header__logo-img" src="images/logo.png" alt="Логотип магазина спасательного оборудования ЭФБОСПАС — Предотвращение. Спасение. Помощь." width="56" height="56" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-header__logo-fallback">Э</span></span><span class="site-header__logo-text">ЭФБОСПАС</span></a>
     <nav class="site-nav"><ul class="site-nav__list">
       <li><a class="site-nav__link" href="index.html" data-i18n="nav.home">Главная</a></li>
       <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page" data-i18n="nav.catalog">Каталог</a></li>
       <li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li>
       <li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li>
     </ul></nav>
+    <button class="burger-menu" id="burger-menu" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <div class="site-header__actions">
       <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
       <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
@@ -76,6 +82,9 @@
         </aside>
 
         <div>
+          <!-- ЖИВОЙ ПОИСК (React) -->
+          <div id="catalog-search" style="margin-bottom: 16px;"></div>
+
           <div class="catalog-toolbar">
             <p class="catalog-toolbar__count">Найдено: <strong data-products-count>0</strong></p>
             <div class="catalog-toolbar__sort">
@@ -90,48 +99,51 @@
           </div>
 
           <div class="catalog-products" data-products-grid>
-            <article class="product-card product-card--featured" data-product-card data-category="bar" data-color="blue" data-price="12900">
-              <div class="product-card__media"><img class="product-card__image" src="images/product-2.png" alt="LED"><span class="product-card__badge">Хит</span></div>
+            <article class="product-card product-card--featured" data-product-card data-category="bar" data-color="blue" data-price="12900" data-product-id="bar-pro">
+              <div class="product-card__media"><img class="product-card__image" src="images/product-2.png" alt="LED-балка «Сигнал-Про» — светодиодная балка синего цвета с 12 сегментами для установки на крышу автомобиля"><span class="product-card__badge">Хит</span></div>
               <div class="product-card__body"><h3 class="product-card__title">LED-балка «Сигнал-Про»</h3><p class="product-card__description">12 сегментов, синий цвет.</p>
                 <div class="product-card__footer"><p class="product-card__price">12 900 ₽</p><div class="product-card__actions"><a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a><button class="button button--primary button--sm" type="button" data-add-to-cart data-id="bar-pro" data-name="LED-балка «Сигнал-Про»" data-price="12900" data-image="images/product-2.png" data-i18n="btn.cart">В корзину</button></div></div>
               </div>
             </article>
 
-            <article class="product-card" data-product-card data-category="flash" data-color="orange" data-price="4500">
-              <div class="product-card__media"><img class="product-card__image" src="images/product-1.png" alt="Маячок"><span class="product-card__badge">Новинка</span></div>
+            <article class="product-card" data-product-card data-category="flash" data-color="orange" data-price="4500" data-product-id="flash-m">
+              <div class="product-card__media"><img class="product-card__image" src="images/product-1.png" alt="Проблесковый маячок «Сигнал-М» — светодиодный маячок с креплением на крышу для автомобилей и спецтехники"><span class="product-card__badge">Новинка</span></div>
               <div class="product-card__body"><h3 class="product-card__title">Проблесковый маячок «Сигнал-М»</h3><p class="product-card__description">Маячок с креплением.</p>
                 <div class="product-card__footer"><p class="product-card__price">4 500 ₽</p><div class="product-card__actions"><a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a><button class="button button--primary button--sm" type="button" data-add-to-cart data-id="flash-m" data-name="Маячок «Сигнал-М»" data-price="4500" data-image="images/product-1.png" data-i18n="btn.cart">В корзину</button></div></div>
               </div>
             </article>
 
-            <article class="product-card" data-product-card data-category="sound" data-color="red" data-price="12900">
-              <div class="product-card__media"><img class="product-card__image" src="images/product-2.png" alt="Оповещение"></div>
+            <article class="product-card" data-product-card data-category="sound" data-color="red" data-price="12900" data-product-id="sound-1">
+              <div class="product-card__media"><img class="product-card__image" src="images/product-2.png" alt="Система оповещения «Спасатель-1» — комплект звукового и светового оповещения для спецтранспорта"></div>
               <div class="product-card__body"><h3 class="product-card__title">Система «Спасатель-1»</h3><p class="product-card__description">Комплект для спецтранспорта.</p>
                 <div class="product-card__footer"><p class="product-card__price">12 900 ₽</p><div class="product-card__actions"><a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a><button class="button button--primary button--sm" type="button" data-add-to-cart data-id="sound-1" data-name="Система «Спасатель-1»" data-price="12900" data-image="images/product-2.png" data-i18n="btn.cart">В корзину</button></div></div>
               </div>
             </article>
 
-            <article class="product-card" data-product-card data-category="sign" data-color="red" data-price="1200">
-              <div class="product-card__media"><img class="product-card__image" src="images/product-4.png" alt="Знак"><span class="product-card__badge">Скидка</span></div>
+            <article class="product-card" data-product-card data-category="sign" data-color="red" data-price="1200" data-product-id="sos">
+              <div class="product-card__media"><img class="product-card__image" src="images/product-4.png" alt="Аварийный знак «SOS» — светоотражающий знак для аварийной остановки автомобиля на дороге"><span class="product-card__badge">Скидка</span></div>
               <div class="product-card__body"><h3 class="product-card__title">Аварийный знак «SOS»</h3><p class="product-card__description">Светоотражающий знак.</p>
                 <div class="product-card__footer"><p class="product-card__price">1 200 ₽</p><div class="product-card__actions"><a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a><button class="button button--primary button--sm" type="button" data-add-to-cart data-id="sos" data-name="Знак «SOS»" data-price="1200" data-image="images/product-4.png" data-i18n="btn.cart">В корзину</button></div></div>
               </div>
             </article>
 
-            <article class="product-card" data-product-card data-category="flash" data-color="blue" data-price="8700">
-              <div class="product-card__media"><img class="product-card__image" src="images/product-3.png" alt="Комплект"></div>
+            <article class="product-card" data-product-card data-category="flash" data-color="blue" data-price="8700" data-product-id="kit-4">
+              <div class="product-card__media"><img class="product-card__image" src="images/product-3.png" alt="Комплект проблесковых огней — четыре модуля с монтажным комплектом для установки на спецтехнику"></div>
               <div class="product-card__body"><h3 class="product-card__title">Комплект огней</h3><p class="product-card__description">4 модуля с монтажом.</p>
                 <div class="product-card__footer"><p class="product-card__price">8 700 ₽</p><div class="product-card__actions"><a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a><button class="button button--primary button--sm" type="button" data-add-to-cart data-id="kit-4" data-name="Комплект огней" data-price="8700" data-image="images/product-3.png" data-i18n="btn.cart">В корзину</button></div></div>
               </div>
             </article>
 
-            <article class="product-card" data-product-card data-category="bar" data-color="orange" data-price="15900">
-              <div class="product-card__media"><img class="product-card__image" src="images/product-2.png" alt="LED"></div>
+            <article class="product-card" data-product-card data-category="bar" data-color="orange" data-price="15900" data-product-id="bar-orange">
+              <div class="product-card__media"><img class="product-card__image" src="images/product-2.png" alt="LED-балка оранжевая — усиленная светодиодная балка оранжевого цвета для спецтехники"></div>
               <div class="product-card__body"><h3 class="product-card__title">LED-балка оранжевая</h3><p class="product-card__description">Усиленная LED-балка.</p>
                 <div class="product-card__footer"><p class="product-card__price">15 900 ₽</p><div class="product-card__actions"><a class="button button--outline button--sm" href="product.html" data-i18n="btn.more">Подробнее</a><button class="button button--primary button--sm" type="button" data-add-to-cart data-id="bar-orange" data-name="LED-балка оранжевая" data-price="15900" data-image="images/product-2.png" data-i18n="btn.cart">В корзину</button></div></div>
               </div>
             </article>
           </div>
+
+          <!-- СРАВНЕНИЕ ТОВАРОВ (React) -->
+          <div id="product-comparison" style="margin-top: 32px;"></div>
         </div>
       </div>
     </section>
@@ -140,11 +152,18 @@
   <div class="section-divider"></div>
 
   <footer class="site-footer"><div class="site-footer__main container">
-    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
-    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li></ul></div>
+    <div class="site-footer__col--brand"><a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="Логотип магазина спасательного оборудования ЭФБОСПАС — Предотвращение. Спасение. Помощь." width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a><p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p><p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p></div>
+    <div><h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3><ul class="site-footer__list"><li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li><li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li><li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li><li><a class="site-footer__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li></ul></div>
     <div><h3 class="site-footer__title" data-i18n="footer.contacts">Контакты</h3><ul class="site-footer__list site-footer__list--contacts"><li><span class="site-footer__contact-label" data-i18n="footer.address">Адрес</span>г. Москва, ул. Спасателей, д. 12</li><li><span class="site-footer__contact-label" data-i18n="footer.phone">Телефон</span><a class="site-footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a></li><li><span class="site-footer__contact-label" data-i18n="footer.hours">Часы работы</span>Пн–Пт: 9:00–19:00</li><li><span class="site-footer__contact-label" data-i18n="footer.email">E-mail</span><a class="site-footer__link" href="mailto:info@efbospas.ru">info@efbospas.ru</a></li></ul></div>
-  </div></footer>
+  </div>
+  <div class="site-footer__bottom"><p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p></div>
+  </footer>
 
   <button class="scroll-top" id="scroll-top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+  <script src="js/react-features.js" defer></script>
 </body>
 </html>

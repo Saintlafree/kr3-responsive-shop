@@ -1,0 +1,180 @@
+/* ==================== ДОПОЛНЕНИЯ: МОБИЛЬНАЯ ВЕРСИЯ, БУРГЕР, ФУТЕР, КОНТАКТЫ ==================== */
+
+/* ---------- Бургер-кнопка (скрыта на десктопе) ---------- */
+.burger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  margin-left: 8px;
+  order: 99;
+}
+.burger-menu span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.burger-menu.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger-menu.is-open span:nth-child(2) { opacity: 0; }
+.burger-menu.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Затемнение под мобильным меню ---------- */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1999;
+}
+.nav-backdrop.is-open { opacity: 1; visibility: visible; }
+
+/* ---------- Мобильная навигация (выезжающая панель) ---------- */
+@media (max-width: 900px) {
+  .burger-menu { display: flex; }
+
+  .site-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #ffffff;
+    color: #1a1a1a;
+    transform: translateX(105%);
+    transition: transform 0.3s ease;
+    z-index: 2000;
+    padding: 88px 24px 32px;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+    overflow-y: auto;
+    display: block;
+  }
+  html[data-theme="dark"] .site-nav {
+    background: #1e2228;
+    color: #e8eaed;
+  }
+  .site-nav.is-open { transform: translateX(0); }
+
+  .site-nav__list {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+  .site-nav__list li { width: 100%; }
+  .site-nav__link {
+    display: block;
+    width: 100%;
+    padding: 16px 4px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+    font-size: 1.05rem;
+    text-align: left;
+  }
+  .site-nav__link--active { font-weight: 700; }
+
+  /* Компактная шапка на мобильных */
+  .site-header__inner { gap: 4px; }
+  .header-action__label { display: none; }
+  .site-header__logo-text { font-size: 1rem; }
+}
+
+/* ---------- Сетка товаров: 2 колонки на мобильных ---------- */
+@media (max-width: 768px) {
+  .catalog-products,
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .product-card { min-width: 0; }
+  .product-card__media { aspect-ratio: 4 / 3; }
+  .product-card__title { font-size: 0.95rem; line-height: 1.25; }
+  .product-card__description { font-size: 0.8rem; }
+  .product-card__price { font-size: 1rem; }
+  .product-card__actions {
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+  .product-card__actions .button { width: 100%; }
+  .product-card__badge { font-size: 0.68rem; padding: 2px 6px; }
+  .product-card__footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* Сетки прочих блоков на мобильных */
+@media (max-width: 768px) {
+  .stats { grid-template-columns: repeat(2, 1fr) !important; }
+  .about-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .contacts-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 420px) {
+  .about-grid { grid-template-columns: 1fr !important; }
+  .stats { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* ---------- Футер: отдельная нижняя полоса с копирайтом ---------- */
+.site-footer__bottom {
+  border-top: 1px solid rgba(128, 128, 128, 0.28);
+  padding: 16px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.site-footer__bottom .site-footer__copyright {
+  margin: 0;
+}
+
+/* ==================== СТРАНИЦА КОНТАКТОВ: ДОПОЛНИТЕЛЬНЫЕ БЛОКИ ==================== */
+.how-to-get {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .how-to-get { grid-template-columns: 1fr; }
+}
+.how-to-get__card {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  background: rgba(128, 128, 128, 0.04);
+}
+.how-to-get__icon { font-size: 1.6rem; margin-bottom: 10px; line-height: 1; }
+.how-to-get__title { font-weight: 700; margin-bottom: 6px; font-size: 1.05rem; }
+.how-to-get__text { font-size: 0.9rem; opacity: 0.85; line-height: 1.5; }
+
+.requisites-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.requisites-table th,
+.requisites-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+.requisites-table th {
+  width: 42%;
+  font-weight: 600;
+  opacity: 0.85;
+}
+@media (max-width: 600px) {
+  .requisites-table th { width: 45%; font-size: 0.85rem; }
+  .requisites-table td { font-size: 0.88rem; }
+}

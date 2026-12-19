@@ -151,94 +151,10 @@
   };
 
   /* ============================================================
-     4. ЧАТ-БОТ
+     4. ЧАТ-БОТ — УДАЛЁН
+     (его заменяет React-виджет из js/react-features.js,
+      чтобы не было двух кнопок чата и перехлёста в углу)
      ============================================================ */
-  const initChatBot = () => {
-    if (document.getElementById('chat-bot')) return;
-
-    const bot = document.createElement('div');
-    bot.className = 'chat-bot';
-    bot.id = 'chat-bot';
-    bot.innerHTML = `
-      <div class="chat-bot__window" id="chat-window">
-        <div class="chat-bot__header">
-          <div>
-            <h3 class="chat-bot__title">💬 Онлайн-консультант</h3>
-            <p class="chat-bot__status">Онлайн · отвечает сразу</p>
-          </div>
-          <button class="chat-bot__close" id="chat-close" aria-label="Закрыть">×</button>
-        </div>
-        <div class="chat-bot__messages" id="chat-messages">
-          <div class="chat-message chat-message--bot">Здравствуйте! Я консультант ЭФБОСПАС. Чем могу помочь?</div>
-        </div>
-        <div class="chat-bot__quick" id="chat-quick">
-          <button data-q="Доставка">Доставка</button>
-          <button data-q="Оплата">Оплата</button>
-          <button data-q="Гарантия">Гарантия</button>
-          <button data-q="Промокоды">Промокоды</button>
-          <button data-q="Маячки">Маячки</button>
-        </div>
-        <form class="chat-bot__form" id="chat-form">
-          <input class="chat-bot__input" id="chat-input" placeholder="Ваш вопрос..." autocomplete="off">
-          <button class="chat-bot__send" type="submit" aria-label="Отправить">➤</button>
-        </form>
-      </div>
-      <button class="chat-bot__toggle" id="chat-toggle" aria-label="Открыть чат">💬</button>
-    `;
-    document.body.appendChild(bot);
-
-    const toggle = document.getElementById('chat-toggle');
-    const closeBtn = document.getElementById('chat-close');
-    const windowEl = document.getElementById('chat-window');
-    const messages = document.getElementById('chat-messages');
-    const form = document.getElementById('chat-form');
-    const input = document.getElementById('chat-input');
-    const quick = document.getElementById('chat-quick');
-
-    const addMessage = (text, type) => {
-      const div = document.createElement('div');
-      div.className = 'chat-message chat-message--' + type;
-      div.textContent = text;
-      messages.appendChild(div);
-      messages.scrollTop = messages.scrollHeight;
-    };
-
-    const sendToBot = async (text) => {
-      addMessage(text, 'user');
-      const typing = document.createElement('div');
-      typing.className = 'chat-message chat-message--bot chat-message--typing';
-      typing.textContent = 'Печатает';
-      messages.appendChild(typing);
-      messages.scrollTop = messages.scrollHeight;
-
-      try {
-        const res = await fetch(API + '/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
-        });
-        const data = await res.json();
-        typing.remove();
-        addMessage(data.answer, 'bot');
-      } catch (e) {
-        typing.remove();
-        addMessage('Извините, сервер недоступен. Запустите Go-сервер на localhost:8080.', 'bot');
-      }
-    };
-
-    toggle.addEventListener('click', () => windowEl.classList.toggle('is-open'));
-    closeBtn.addEventListener('click', () => windowEl.classList.remove('is-open'));
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      sendToBot(text);
-    });
-    quick.querySelectorAll('button').forEach((btn) => {
-      btn.addEventListener('click', () => sendToBot(btn.dataset.q));
-    });
-  };
 
   /* ============================================================
      ИНИЦИАЛИЗАЦИЯ
@@ -247,7 +163,6 @@
     initCoupon();
     initPromotions();
     initDiscounts();
-    initChatBot();
   };
 
   if (document.readyState === 'loading') {

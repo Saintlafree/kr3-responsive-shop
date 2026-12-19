@@ -20,8 +20,12 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/responsive-additions.css">
+  <link rel="stylesheet" href="css/react-features.css">
   <script src="js/main.js" defer></script>
   <script src="js/features.js" defer></script>
+  <script src="js/burger.js" defer></script>
+  <script src="js/beacon-extended.js" defer></script>
 </head>
 <body>
 
@@ -37,7 +41,7 @@
     <div class="site-header__inner container">
       <a class="site-header__logo" href="index.html">
         <span class="site-header__logo-mark">
-          <img class="site-header__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="56" height="56" loading="eager" data-fallback-formats="png,svg,webp,jpg,jpeg">
+          <img class="site-header__logo-img" src="images/logo.png" alt="Логотип магазина спасательного оборудования ЭФБОСПАС — Предотвращение. Спасение. Помощь." width="56" height="56" loading="eager" data-fallback-formats="png,svg,webp,jpg,jpeg">
           <span class="site-header__logo-fallback" aria-hidden="true">Э</span>
         </span>
         <span class="site-header__logo-text">ЭФБОСПАС</span>
@@ -48,6 +52,9 @@
         <li><a class="site-nav__link" href="about.html" data-i18n="nav.about">О магазине</a></li>
         <li><a class="site-nav__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li>
       </ul></nav>
+      <button class="burger-menu" id="burger-menu" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <div class="site-header__actions">
         <div class="lang-toggle"><button class="lang-toggle__btn is-active" data-lang="ru">RU</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
         <a class="header-action" href="account.html" title="Кабинет"><svg class="header-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="header-action__label" data-i18n="nav.account">Кабинет</span></a>
@@ -73,16 +80,17 @@
           <li class="hero__feature"><span class="hero__feature-dot"></span><span data-i18n="hero.feature3">Установка под ключ</span></li>
         </ul>
       </div>
-      <div class="hero__media"><img class="hero__image" src="images/hero.png" alt="Спасательное оборудование ЭФБОСПАС" loading="lazy"></div>
+      <div class="hero__media"><img class="hero__image" src="images/hero.png" alt="Спасательное оборудование и спецсигналы ЭФБОСПАС для автомобилей и спецтехники — сертифицированная продукция для служб спасения, МЧС и частных покупателей" loading="lazy"></div>
     </section>
 
-    <!-- АКЦИИ -->
+    <!-- АКЦИИ + ТАЙМЕР -->
     <section class="promotions-section container" id="promotions-section">
       <div class="section__head">
         <h2 class="section__title">Акции и спецпредложения</h2>
         <a class="button button--outline button--sm" href="catalog.html" data-i18n="popular.all">Все товары</a>
       </div>
       <div id="promotions" class="promotions"></div>
+      <div id="promo-timer" style="margin-top: 24px;"></div>
     </section>
 
     <div class="section-divider" aria-hidden="true"></div>
@@ -97,7 +105,7 @@
       <div class="products-grid products-grid--animated" data-animate-cards>
         <article class="product-card product-card--featured" data-product-card>
           <div class="product-card__media">
-            <img class="product-card__image" src="images/product-1.png" alt="Проблесковый маячок">
+            <img class="product-card__image" src="images/product-1.png" alt="Проблесковый маячок «Сигнал-М» — светодиодный маячок с креплением на крышу для автомобилей и спецтехники">
             <span class="product-card__badge">Хит</span>
           </div>
           <div class="product-card__body">
@@ -115,7 +123,7 @@
 
         <article class="product-card" data-product-card>
           <div class="product-card__media">
-            <img class="product-card__image" src="images/product-2.png" alt="LED-балка">
+            <img class="product-card__image" src="images/product-2.png" alt="LED-балка «Сигнал-Про» — светодиодная балка синего цвета с 12 сегментами для установки на крышу автомобиля">
             <span class="product-card__badge">Новинка</span>
           </div>
           <div class="product-card__body">
@@ -133,7 +141,7 @@
 
         <article class="product-card" data-product-card>
           <div class="product-card__media">
-            <img class="product-card__image" src="images/product-3.png" alt="Комплект">
+            <img class="product-card__image" src="images/product-3.png" alt="Комплект проблесковых огней — четыре модуля с монтажным комплектом для установки на спецтехнику">
           </div>
           <div class="product-card__body">
             <h3 class="product-card__title">Комплект проблесковых огней</h3>
@@ -150,7 +158,7 @@
 
         <article class="product-card" data-product-card>
           <div class="product-card__media">
-            <img class="product-card__image" src="images/product-4.png" alt="Знак">
+            <img class="product-card__image" src="images/product-4.png" alt="Аварийный знак «SOS» — светоотражающий знак для аварийной остановки автомобиля на дороге">
             <span class="product-card__badge">Скидка</span>
           </div>
           <div class="product-card__body">
@@ -170,14 +178,22 @@
 
     <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- 3D-МИГАЛКА -->
-    <section class="section section--muted" id="flashers" data-animate>
+    <!-- КВИЗ ПО ПОДБОРУ ОБОРУДОВАНИЯ (React) -->
+    <section class="section container">
+      <div id="equipment-quiz"></div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- 3D-МИГАЛКА (расширенная: 12 режимов + цвет на каждую сторону) -->
+    <section class="section section--muted" id="flashers" data-beacon-section data-animate>
       <div class="container">
         <div class="exclusive-banner">
           <span class="exclusive-banner__badge" data-i18n="flashers.exclusive">🔥 Супер эксклюзив</span>
           <h2 class="exclusive-banner__title" data-i18n="flashers.title">Новинка в разработке</h2>
           <p class="exclusive-banner__desc" data-i18n="flashers.desc">Совсем скоро эта модель появится в каталоге, но вы можете опробовать её работу уже сейчас! Покрутите балку — она объёмная.</p>
         </div>
+
         <div class="beacon-3d-wrap">
           <div class="beacon-3d" id="beacon3d" title="Покрутите мышкой или пальцем">
             <div class="beacon-3d__body" id="beaconBody">
@@ -204,32 +220,65 @@
             </div>
           </div>
           <p class="beacon-3d__hint" data-i18n="flashers.hint">← Покрутите мышкой или пальцем →</p>
-          <div class="beacon-3d__name">NEW BLUE LED BAR</div>
+          <div class="beacon-3d__name">NEW DUAL COLOR LED BAR</div>
           <div class="beacon-3d__model">MODERN LED SYSTEM — 12 СЕГМЕНТОВ</div>
         </div>
+
         <div class="flashers__controls">
           <div class="flasher__control--mode">
             <label class="flasher__label" for="mode" data-i18n="flashers.mode">Режим работы</label>
-            <select class="flasher__select" id="mode">
+            <select class="flasher__select" id="mode" data-beacon-mode>
               <option value="alternate">Поочерёдно: левая / правая</option>
               <option value="pairs">Две с одной, две с другой</option>
               <option value="both">Все одновременно</option>
               <option value="double">Двойная вспышка</option>
               <option value="pause">Вспышка с паузой</option>
               <option value="chase">Бегущая волна</option>
+              <option value="strobe">Хаотичный строб</option>
+              <option value="triple">Тройная вспышка</option>
+              <option value="wave-reverse">Обратная волна</option>
+              <option value="pulse">Плавная пульсация</option>
+              <option value="random">Случайный порядок</option>
+              <option value="alternate-fast">Быстрое поочерёдное</option>
             </select>
           </div>
+
+          <div class="flasher__control--colors">
+            <div class="flasher__color-row">
+              <div class="flasher__color-side">
+                <span class="flasher__color-side-label">Цвет слева</span>
+                <div class="color-swatches" data-color-target="left">
+                  <button type="button" class="color-swatch is-active" data-color="#1565ff" style="--c:#1565ff" aria-label="Синий"></button>
+                  <button type="button" class="color-swatch" data-color="#e53935" style="--c:#e53935" aria-label="Красный"></button>
+                  <button type="button" class="color-swatch" data-color="#ff8a00" style="--c:#ff8a00" aria-label="Оранжевый"></button>
+                  <button type="button" class="color-swatch" data-color="#00e676" style="--c:#00e676" aria-label="Зелёный"></button>
+                  <button type="button" class="color-swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="Белый"></button>
+                </div>
+              </div>
+              <div class="flasher__color-side">
+                <span class="flasher__color-side-label">Цвет справа</span>
+                <div class="color-swatches" data-color-target="right">
+                  <button type="button" class="color-swatch" data-color="#1565ff" style="--c:#1565ff" aria-label="Синий"></button>
+                  <button type="button" class="color-swatch is-active" data-color="#e53935" style="--c:#e53935" aria-label="Красный"></button>
+                  <button type="button" class="color-swatch" data-color="#ff8a00" style="--c:#ff8a00" aria-label="Оранжевый"></button>
+                  <button type="button" class="color-swatch" data-color="#00e676" style="--c:#00e676" aria-label="Зелёный"></button>
+                  <button type="button" class="color-swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="Белый"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="flasher__sliders">
             <div>
-              <label class="flasher__label" for="s1"><span data-i18n="flashers.freq">Частота мигания</span>: <span id="v1">4</span> Гц</label>
-              <input class="flasher__range" id="s1" type="range" min="1" max="12" value="4">
+              <label class="flasher__label" for="s1"><span data-i18n="flashers.freq">Частота мигания</span>: <span id="v1" data-beacon-freq-label>4</span> Гц</label>
+              <input class="flasher__range" id="s1" data-beacon-freq type="range" min="1" max="12" value="4">
             </div>
           </div>
           <div class="flashers__buttons">
-            <button class="button button--primary" id="startBtn" type="button" data-i18n="flashers.start">▶ Запустить</button>
-            <button class="button button--outline" id="stopBtn" type="button" data-i18n="flashers.stop">■ Стоп</button>
+            <button class="button button--primary" id="startBtn" data-beacon-start type="button" data-i18n="flashers.start">▶ Запустить</button>
+            <button class="button button--outline" id="stopBtn" data-beacon-stop type="button" data-i18n="flashers.stop">■ Стоп</button>
           </div>
-          <p class="flashers__status" id="status" data-i18n="flashers.idle">● Ожидание запуска</p>
+          <p class="flashers__status" id="status" data-beacon-status data-i18n="flashers.idle">● Ожидание запуска</p>
         </div>
       </div>
     </section>
@@ -280,18 +329,17 @@
   <footer class="site-footer">
     <div class="site-footer__main container">
       <div class="site-footer__col--brand">
-        <a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="ЭФБОСПАС" width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a>
+        <a class="site-footer__logo" href="index.html"><span class="site-footer__logo-mark"><img class="site-footer__logo-img" src="images/logo.png" alt="Логотип магазина спасательного оборудования ЭФБОСПАС — Предотвращение. Спасение. Помощь." width="48" height="48" data-fallback-formats="png,svg,webp,jpg,jpeg"><span class="site-footer__logo-fallback">Э</span></span><span class="site-footer__logo-text">ЭФБОСПАС</span></a>
         <p class="site-footer__tagline" data-i18n="footer.tagline">Предотвращение. Спасение. Помощь.</p>
         <p class="site-footer__about" data-i18n="footer.about">Спасательное оборудование и спецсигналы для профессионалов и частных покупателей.</p>
-        <p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p>
       </div>
       <div>
         <h3 class="site-footer__title" data-i18n="footer.nav">Навигация</h3>
         <ul class="site-footer__list">
           <li><a class="site-footer__link" href="index.html" data-i18n="nav.home">Главная</a></li>
-          <li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li>
           <li><a class="site-footer__link" href="catalog.html" data-i18n="nav.catalog">Каталог</a></li>
-          <li><a class="site-footer__link" href="account.html" data-i18n="nav.account">Личный кабинет</a></li>
+          <li><a class="site-footer__link" href="about.html" data-i18n="nav.about">О магазине</a></li>
+          <li><a class="site-footer__link" href="contacts.html" data-i18n="nav.contacts">Контакты</a></li>
         </ul>
       </div>
       <div>
@@ -304,8 +352,17 @@
         </ul>
       </div>
     </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">© <span id="current-year">2026</span> ЭФБОСПАС. <span data-i18n="footer.copyright">Все права защищены.</span></p>
+    </div>
   </footer>
 
   <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+
+  <!-- React 18 + ReactDOM 18 + htm -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+  <script src="js/react-features.js" defer></script>
 </body>
 </html>

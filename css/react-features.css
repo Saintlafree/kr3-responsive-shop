@@ -1,0 +1,556 @@
+/* ================================================================
+   REACT-ФИЧИ — СТИЛИ
+   Единый стиль плавающих кнопок + жёсткие координаты
+   ================================================================ */
+
+:root {
+  --efb-primary: #dc2626;
+  --efb-primary-hover: #b91c1c;
+  --efb-bg: #ffffff;
+  --efb-bg-alt: #f7f8fa;
+  --efb-border: rgba(0, 0, 0, 0.12);
+  --efb-text: #1a1a1a;
+  --efb-text-muted: #6b7280;
+  --efb-radius: 12px;
+  --efb-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+html[data-theme="dark"] {
+  --efb-bg: #1e2228;
+  --efb-bg-alt: #262b33;
+  --efb-border: rgba(255, 255, 255, 0.14);
+  --efb-text: #e8eaed;
+  --efb-text-muted: #9aa1ab;
+}
+
+/* ---------- Общий контейнер виджета ---------- */
+.efb-widget {
+  background: var(--efb-bg);
+  color: var(--efb-text);
+  border: 1px solid var(--efb-border);
+  border-radius: var(--efb-radius);
+  padding: 24px;
+  margin: 24px 0;
+}
+.efb-widget__title { font-size: 1.35rem; font-weight: 700; margin: 0 0 16px; }
+.efb-hint { color: var(--efb-text-muted); font-size: 0.9rem; }
+.efb-hint--muted { opacity: 0.7; }
+.efb-price { color: var(--efb-primary); font-size: 1.3rem; }
+
+.efb-field { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.efb-field > span { font-weight: 500; }
+.efb-field select, .efb-field input[type="range"] { width: 100%; }
+.efb-field select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--efb-border);
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  font-size: 0.95rem;
+}
+
+/* ---------- 1. Калькулятор доставки ---------- */
+.efb-delivery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.efb-delivery__result {
+  padding: 16px;
+  background: var(--efb-bg-alt);
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.efb-delivery__result p { margin: 8px 0 0; }
+
+/* ---------- 2. Конфигуратор LED-балки ---------- */
+.efb-bar-config__preview {
+  padding: 24px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  transition: background 0.3s ease;
+}
+.efb-bar-config__bar {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.efb-bar-config__segment {
+  width: 18px;
+  height: 34px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px currentColor;
+  animation: efbPulse 1.4s ease-in-out infinite;
+}
+@keyframes efbPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.efb-bar-config__caption { text-align: center; margin: 14px 0 0; font-weight: 600; }
+.efb-bar-config__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.efb-bar-config__group h4 { margin: 0 0 8px; font-size: 0.9rem; font-weight: 600; }
+.efb-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.efb-chip {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--efb-border);
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.efb-chip:hover { transform: translateY(-1px); }
+.efb-chip.is-active {
+  border-color: var(--efb-primary);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+.efb-bar-config__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--efb-border);
+  font-size: 1.05rem;
+}
+.efb-bar-config__total strong { color: var(--efb-primary); font-size: 1.3rem; }
+
+/* ---------- 3. Сравнение товаров ---------- */
+.efb-comparison__picker { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.efb-comparison__pick {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  background: var(--efb-bg-alt);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.efb-comparison__table-wrap { overflow-x: auto; }
+.efb-comparison__table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.efb-comparison__table th, .efb-comparison__table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--efb-border);
+  vertical-align: top;
+}
+.efb-comparison__table th { font-weight: 700; }
+
+/* ================================================================
+   ПЛАВАЮЩИЕ КНОПКИ — ЕДИНЫЙ СТИЛЬ
+   Стопка (снизу вверх):
+     24px  → .scroll-top (родная кнопка «наверх»)
+     96px  → .efb-fab--chat
+    160px  → .efb-fab--callback
+   ================================================================ */
+.efb-fab {
+  position: fixed !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: var(--efb-primary) !important;
+  color: #fff !important;
+  font-size: 1.5rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35) !important;
+  z-index: 1900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.2s ease !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.efb-fab:hover { transform: scale(1.06); }
+
+.efb-fab--chat     { right: 24px !important; bottom: 96px  !important; }
+.efb-fab--callback { right: 24px !important; bottom: 160px !important; }
+
+/* Родная кнопка «наверх» — приводим к тому же стилю */
+.scroll-top {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: var(--efb-primary) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35) !important;
+  z-index: 1850 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.scroll-top svg { width: 22px !important; height: 22px !important; }
+
+/* Мобильные размеры и позиции */
+@media (max-width: 600px) {
+  .efb-fab, .scroll-top {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.3rem !important;
+  }
+  .scroll-top { right: 16px !important; bottom: 16px !important; }
+  .efb-fab--chat     { right: 16px !important; bottom: 80px  !important; }
+  .efb-fab--callback { right: 16px !important; bottom: 140px !important; }
+}
+
+/* Окна чата и обратного звонка */
+.efb-chat {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 168px !important;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 460px;
+  max-height: calc(100vh - 200px);
+  background: var(--efb-bg);
+  color: var(--efb-text);
+  border-radius: var(--efb-radius);
+  box-shadow: var(--efb-shadow);
+  display: flex; flex-direction: column;
+  z-index: 1950 !important;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .efb-chat {
+    right: 16px !important; left: 16px !important;
+    bottom: 140px !important;
+    width: auto;
+    height: calc(100vh - 180px);
+    max-height: 500px;
+  }
+}
+.efb-chat__head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 16px;
+  background: var(--efb-primary);
+  color: #fff;
+}
+.efb-chat__status { font-size: 0.75rem; opacity: 0.9; }
+.efb-chat__close { background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.efb-chat__messages {
+  flex: 1; overflow-y: auto;
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--efb-bg-alt);
+}
+.efb-msg {
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  word-wrap: break-word;
+}
+.efb-msg--bot { background: var(--efb-bg); border: 1px solid var(--efb-border); align-self: flex-start; border-bottom-left-radius: 4px; }
+.efb-msg--user { background: var(--efb-primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.efb-msg--typing { font-style: italic; opacity: 0.7; }
+.efb-chat__input {
+  display: flex; gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--efb-border);
+  background: var(--efb-bg);
+}
+.efb-chat__input input {
+  flex: 1; padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--efb-border);
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  font-size: 0.92rem;
+}
+.efb-chat__input button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--efb-primary);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* ---------- 5. Квиз ---------- */
+.efb-quiz__bar { height: 6px; background: var(--efb-border); border-radius: 3px; margin: 8px 0 18px; overflow: hidden; }
+.efb-quiz__bar-fill { height: 100%; background: var(--efb-primary); transition: width 0.3s ease; }
+.efb-quiz__question { font-size: 1.1rem; margin: 0 0 14px; font-weight: 600; }
+.efb-quiz__options { display: grid; gap: 10px; }
+.efb-quiz__option {
+  padding: 12px 16px;
+  text-align: left;
+  border: 1px solid var(--efb-border);
+  border-radius: 10px;
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+.efb-quiz__option:hover { border-color: var(--efb-primary); transform: translateX(2px); }
+.efb-quiz__result { padding: 20px; background: var(--efb-bg-alt); border-radius: 10px; }
+.efb-quiz__result h3 { margin: 0 0 8px; }
+.efb-quiz__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* ---------- 6. Живой поиск (на каталоге) ---------- */
+.efb-live-search { position: relative; }
+.efb-live-search--page { max-width: 100%; margin: 0; }
+.efb-live-search input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--efb-border);
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.efb-live-search input:focus { border-color: var(--efb-primary); }
+.efb-live-search__dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0; right: 0;
+  background: var(--efb-bg);
+  border: 1px solid var(--efb-border);
+  border-radius: 10px;
+  box-shadow: var(--efb-shadow);
+  z-index: 100;
+  overflow: hidden;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.efb-live-search__empty { padding: 14px; text-align: center; color: var(--efb-text-muted); font-size: 0.9rem; }
+.efb-live-search__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: var(--efb-text);
+  border-bottom: 1px solid var(--efb-border);
+  transition: background 0.15s ease;
+}
+.efb-live-search__item:last-child { border-bottom: none; }
+.efb-live-search__item:hover { background: var(--efb-bg-alt); }
+.efb-live-search__item img {
+  width: 40px; height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.efb-live-search__name { font-size: 0.9rem; font-weight: 500; }
+.efb-live-search__price { font-size: 0.8rem; color: var(--efb-text-muted); }
+
+/* ---------- 7. Калькулятор монтажа ---------- */
+.efb-install__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.efb-install__check {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  background: var(--efb-bg-alt);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  align-self: end;
+}
+.efb-install__result {
+  padding: 16px;
+  background: var(--efb-bg-alt);
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+/* ---------- 8. Обратный звонок (окно) ---------- */
+.efb-callback {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 232px !important;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: var(--efb-bg);
+  color: var(--efb-text);
+  border-radius: var(--efb-radius);
+  padding: 22px;
+  box-shadow: var(--efb-shadow);
+  z-index: 1950 !important;
+}
+@media (max-width: 600px) {
+  .efb-callback {
+    right: 16px !important; left: 16px !important;
+    bottom: 196px !important;
+    width: auto;
+  }
+}
+.efb-callback__close {
+  position: absolute;
+  top: 10px; right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--efb-text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.efb-callback__title { margin: 0 0 6px; font-size: 1.1rem; }
+.efb-callback form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.efb-callback input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--efb-border);
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+.efb-callback button[type="submit"] { margin-top: 4px; }
+.efb-callback__success { text-align: center; }
+.efb-callback__success h3 { color: #16a34a; margin: 0 0 8px; }
+
+/* ---------- 9. Таймер акции ---------- */
+.efb-timer__display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.efb-timer__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--efb-bg-alt);
+  border: 1px solid var(--efb-border);
+  border-radius: 10px;
+  min-width: 72px;
+}
+.efb-timer__cell b {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--efb-primary);
+  line-height: 1;
+}
+.efb-timer__cell span {
+  font-size: 0.75rem;
+  color: var(--efb-text-muted);
+  margin-top: 4px;
+}
+.efb-timer__sep {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--efb-text-muted);
+}
+@media (max-width: 500px) {
+  .efb-timer__cell { min-width: 56px; padding: 8px 10px; }
+  .efb-timer__cell b { font-size: 1.4rem; }
+  .efb-timer__sep { font-size: 1.2rem; }
+}
+
+/* ---------- 10. Трекер заказа ---------- */
+.efb-tracker__form {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.efb-tracker__form input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--efb-border);
+  background: var(--efb-bg-alt);
+  color: var(--efb-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+.efb-tracker__result {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--efb-bg-alt);
+  border-left: 4px solid var(--efb-primary);
+  border-radius: 8px;
+}
+.efb-tracker__status {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.efb-tracker__result p { margin: 4px 0; }
+.efb-tracker__result--error {
+  border-left-color: #ef4444;
+  color: #ef4444;
+}
+
+/* ---------- Скрыть старую кнопку поддержки (если создаётся в features.js) ---------- */
+.support-btn, .support-fab, .support-widget, .support-button,
+.chat-fab, .chat-button, .chat-widget, .chat-launcher,
+#support-button, #support-widget, #chat-launcher, #support-btn,
+[class*="chat-launcher"], [class*="chat-button"], [class*="chat-fab"] {
+  display: none !important;
+}
+/* ================================================================
+   АГРЕССИВНОЕ СКРЫТИЕ СТАРОЙ КНОПКИ ПОДДЕРЖКИ / ЧАТА
+   Не трогает наши: .efb-fab, .efb-chat, .efb-callback, .scroll-top,
+   .burger-menu, #chat-widget-root, #callback-widget-root
+   ================================================================ */
+
+/* 1) Кнопки поддержки по классу */
+body > [class*="support"]:not([class*="efb"]):not(.scroll-top),
+body > [class*="Support"]:not([class*="efb"]):not(.scroll-top),
+body > [class*="help-btn"]:not([class*="efb"]),
+body > [class*="helpButton"]:not([class*="efb"]),
+
+/* 2) Кнопки чата по классу */
+body > [class*="chat-widget"]:not(.efb-chat):not(.efb-chat-root),
+body > [class*="chatWidget"]:not(.efb-chat),
+body > [class*="chat-button"]:not(.efb-fab):not(.efb-chat__input button),
+body > [class*="chatButton"]:not(.efb-fab),
+body > [class*="chat-fab"]:not(.efb-fab),
+body > [class*="chatFab"]:not(.efb-fab),
+body > [class*="chat-launcher"]:not(.efb-fab),
+body > [class*="chatLauncher"]:not(.efb-fab),
+body > [class*="online-consultant"],
+body > [class*="onlineConsultant"],
+body > [class*="liveChat"]:not([class*="efb"]),
+body > [class*="live-chat"]:not([class*="efb"]),
+
+/* 3) По id */
+body > [id*="support"]:not([id*="efb"]),
+body > [id*="Support"]:not([id*="efb"]),
+body > [id*="chat-widget"]:not(#chat-widget-root):not([id*="efb"]),
+body > [id*="chatWidget"]:not(#chat-widget-root),
+body > [id*="chatBtn"]:not([id*="efb"]),
+body > [id*="chat-btn"]:not([id*="efb"]),
+body > [id*="onlineConsultant"],
+
+/* 4) Популярные готовые виджеты */
+#jivo-iframe-container, #jivo_csrm_holder, .jivo,
+#chatra, #chatra__iframe-wrapper, .chatra,
+#crisp-chatbox, .crisp-client,
+#intercom-container, .intercom-lightweight-app,
+.zEWidget-launcher, .zEWidget-webWidget,
+#tidio-chat, .tidio-chat,
+.helpcrunch-widget,
+.bitrix-chat-button,
+.tawk-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
